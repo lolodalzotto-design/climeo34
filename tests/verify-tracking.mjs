@@ -15,7 +15,7 @@ const IG = 'AW-18153085489/K5T1CMH0vr4dELG0iNBD';
 const PAGES = [
   { path: '/', tel: 9, diag: true, exit: true },
   { path: '/depannage-climatisation-montpellier/', tel: 9, diag: true, exit: true },
-  { path: '/installation-climatisation-montpellier/', tel: 7, diag: false, exit: false, quote: true },
+  { path: '/installation-climatisation-montpellier/', tel: 8, diag: false, exit: false, quote: true },
 ];
 
 function blobOf(hit) {
