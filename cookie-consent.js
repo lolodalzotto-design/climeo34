@@ -8,6 +8,11 @@
   window.__climeoConsentInit = true;
 
   var STORAGE_KEY = 'cookies';
+  var GA4_ID = 'G-JSCNCLBQEB';
+  var CONSENT_WAIT_MS = 650;
+  var bootedAt = Date.now();
+  /* Déjà accordé avant le config gtag : le page_view automatique part en granted. */
+  var ga4GrantedPageViewSent = readChoice() === 'accepted';
   var GRANTED = {
     ad_storage: 'granted',
     ad_user_data: 'granted',
@@ -40,6 +45,21 @@
     window.gtag('consent', 'update', state);
   }
 
+  /* Le page_view initial part souvent en denied (G100). Après un accord,
+     GA4 n'en renvoie pas un autre tout seul : on en émet un, vers GA4 seulement.
+     Pas de second envoi si la visite était déjà en mode accordé. */
+  function sendGrantedPageView() {
+    if (ga4GrantedPageViewSent) return;
+    if (typeof window.gtag !== 'function') return;
+    ga4GrantedPageViewSent = true;
+    window.gtag('event', 'page_view', {
+      send_to: GA4_ID,
+      page_title: document.title,
+      page_location: window.location.href,
+      page_path: window.location.pathname + window.location.search
+    });
+  }
+
   function injectStyles() {
     if (document.getElementById('climeo-consent-styles')) return;
     var style = document.createElement('style');
@@ -49,13 +69,13 @@
       'position:fixed!important;left:0!important;right:0!important;top:auto!important;',
       'bottom:env(safe-area-inset-bottom)!important;',
       'transform:none!important;width:100%!important;max-width:none!important;margin:0!important;',
-      'z-index:80!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;',
+      'z-index:9995!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;',
       'align-items:center!important;gap:8px!important;box-sizing:border-box!important;',
-      'min-height:0!important;max-height:70px!important;height:auto!important;',
-      'padding:6px 10px!important;',
+      'min-height:0!important;max-height:none!important;height:auto!important;',
+      'padding:8px 12px!important;',
       'background:#f3f5f7!important;color:#1f2937!important;',
       'border:0!important;border-top:1px solid #d5dbe3!important;border-radius:0!important;',
-      'box-shadow:none!important;animation:none!important;overflow:hidden!important;',
+      'box-shadow:0 -8px 24px rgba(15,23,42,.12)!important;animation:none!important;overflow:visible!important;',
       'font-family:inherit!important;pointer-events:auto!important;',
       '}',
       '#cookie-banner.climeo-consent[hidden]{display:none!important;}',
@@ -108,7 +128,7 @@
       '#cookie-banner.climeo-consent a{font-size:12.5px!important;}',
       '#cookie-banner.climeo-consent .cookie-btns{flex:1 1 100%!important;}',
       '#cookie-banner.climeo-consent .btn-cookie-ok,#cookie-banner.climeo-consent .btn-cookie-no{',
-      'flex:1 1 0!important;width:auto!important;min-width:0!important;height:40px!important;min-height:40px!important;',
+      'flex:1 1 0!important;width:auto!important;min-width:0!important;height:44px!important;min-height:44px!important;',
       'padding:0 8px!important;font-size:14px!important;}',
       '}',
       '@media (prefers-reduced-motion:reduce){#cookie-banner.climeo-consent{animation:none!important;}}'
@@ -157,8 +177,17 @@
   }
 
   function choose(value) {
+    var alreadyGranted = ga4GrantedPageViewSent;
     writeChoice(value);
     updateConsent(value === 'accepted' ? GRANTED : DENIED);
+    if (value === 'accepted' && !alreadyGranted) {
+      /* Si gtag n'a pas encore envoyé le hit, le consent update dans la file
+         fait partir le page_view automatique en granted. On n'en ajoute un
+         que lorsque ce premier hit est déjà parti en denied. */
+      var stillPending = !window.google_tag_manager || (Date.now() - bootedAt) <= CONSENT_WAIT_MS;
+      if (stillPending) ga4GrantedPageViewSent = true;
+      else sendGrantedPageView();
+    }
     hideBanner();
   }
 

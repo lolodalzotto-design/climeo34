@@ -1973,7 +1973,7 @@ function gtag_report_conversion(url) {
       </div>
       <div class="hero-form-wrap hero-reveal r6" id="hero-form-wrap"><div class="hero-mini-calc" aria-label="Projet installation"><span class="hero-mini-label">Votre installation domestique</span><span style="color:white;font-weight:700">Sur devis personnalisé</span><a href="#installation-quote-form" class="calc-open">Décrire mon projet →</a></div><div class="hero-form-contact open"><p class="hero-form-title">Décrivez votre logement — nous vous recontactons</p><form class="hero-form installation-form" id="installation-quote-form" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="618df005-2b3e-4ec4-a780-db2b01f6923a"><input type="hidden" name="subject" value="Nouvelle demande installation climatisation — Climeo34"><input type="hidden" name="from_name" value="Climeo34 Installation"><input type="hidden" name="page" value="installation-climatisation-montpellier"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true"><div class="installation-fields">
 <label>Votre nom *<input name="nom" autocomplete="name" required maxlength="100"></label><label>Téléphone *<input type="tel" name="telephone" autocomplete="tel" required pattern="[0-9+ .\-]{8,20}" maxlength="20"></label><label>Ville *<input name="ville" autocomplete="address-level2" required maxlength="100"></label><label>Votre projet *<select name="projet" required><option value="">Sélectionner</option><option>Première installation</option><option>Remplacement d’une climatisation</option><option>Équiper des pièces supplémentaires</option><option>Besoin de conseils</option></select></label><label>Logement<select name="logement"><option value="">À préciser</option><option>Maison</option><option>Appartement</option><option>Autre</option></select></label><label>Pièces à équiper<select name="pieces"><option value="">À définir ensemble</option><option>1 pièce</option><option>2 pièces</option><option>3 pièces</option><option>4 pièces ou plus</option></select></label><label class="full">Surface et précisions<textarea name="description" maxlength="1500" placeholder="Ex. salon de 35 m² et deux chambres, projet de remplacement…"></textarea></label><button class="hero-form-submit full" type="submit">Recevoir mon devis personnalisé</button></div><p class="installation-privacy">* Champs obligatoires. Vos informations servent à traiter votre demande. <a href="#" onclick="openMentions();return false">Confidentialité</a>.</p></form><p id="form-status" role="status" aria-live="polite" hidden></p></div></div></div>
-    <div class="hero-image-wrap hero-reveal" id="hero-image-wrap"><a class="hero-photo-call" href="tel:+33603257679" aria-label="Appeler Climeo34 pour une installation" onclick="return gtag_report_conversion('tel:+33603257679')"><img class="hero-photo installation-hero" src="/installation/mascotte-pose.webp" width="1100" height="1100" alt="Mascotte Climeo34 avec un niveau pour la pose d’une climatisation domestique" fetchpriority="high" decoding="async"></a><a class="hero-steam-badge" href="#hero-form-wrap">Installation <span class="hot-steam">CLIM</span> domestique</a></div></div>
+    <div class="hero-image-wrap hero-reveal" id="hero-image-wrap"><a class="hero-photo-call" href="tel:+33603257679" aria-label="Appeler Climeo34 pour une installation" onclick="return gtag_report_conversion('tel:+33603257679')"><img class="hero-photo installation-hero" src="/installation/mascotte-pose.webp" width="1100" height="1100" alt="Mascotte Climeo34 avec un niveau pour la pose d’une climatisation domestique" fetchpriority="high" decoding="async"></a><a class="hero-steam-badge" href="#hero-form-wrap">Installation <span class="hot-steam">CLIM</span> domestique</a><a class="hero-mobile-call" href="tel:+33603257679" onclick="return gtag_report_conversion('tel:+33603257679')" aria-label="Appeler le 06 03 25 76 79"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="hero-mobile-call-copy"><strong>06 03 25 76 79</strong></span></a></div></div>
 </header>
 
 <div class="section-steam-transition" id="section-steam-transition" aria-hidden="true">
@@ -2698,7 +2698,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValid
   }
   function showAvisFallback(grid) {
     grid.innerHTML = '<div class="avis-error">Nos avis clients ne se sont pas chargés. '
-      + 'Retrouvez-les directement sur <a href="/' + REVIEW_URL + '" target="_blank" rel="noopener noreferrer">notre fiche Google</a>.</div>';
+      + 'Retrouvez-les directement sur <a href="' + REVIEW_URL + '" target="_blank" rel="noopener noreferrer">notre fiche Google</a>.</div>';
     var controls = document.querySelector('.avis-slider-controls');
     if (controls) controls.style.display = 'none';
   }
@@ -2839,7 +2839,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValid
       var text = escHtml(r.text);
       var relTime = escHtml(formatRelTime(r));
       var note = r.rating || 5;
-      return '<div class="avis" data-href="/' + REVIEW_URL + '" role="link" tabindex="0" aria-label="Voir cet avis sur Google">'
+      return '<div class="avis" data-href="' + REVIEW_URL + '" role="link" tabindex="0" aria-label="Voir cet avis sur Google">'
         + '<div class="stars">' + starsHtml(note) + '</div>'
         + (text ? '<p class="avis-text">« ' + text + ' »</p>' : '')
         + (text ? '<button type="button" class="avis-more">Lire la suite</button>' : '')
@@ -3020,6 +3020,6 @@ document.addEventListener('keydown', e => {
 <script src="/analytics-tracking.js?v=20261124-1" defer></script>
 
 
-<script>document.querySelectorAll('#conseils a[href^="#faq-"]').forEach(function(a){a.addEventListener('click',function(){var item=document.querySelector(a.getAttribute('href'));if(item&&!item.classList.contains('open'))toggleFaq(item.querySelector('.faq-q'));});});</script><script src="/cookie-consent.js?v=20261124" defer></script>
+<script>document.querySelectorAll('#conseils a[href^="#faq-"]').forEach(function(a){a.addEventListener('click',function(){var item=document.querySelector(a.getAttribute('href'));if(item&&!item.classList.contains('open'))toggleFaq(item.querySelector('.faq-q'));});});</script><script src="/cookie-consent.js?v=20261129" defer></script>
 </body>
 </html>
