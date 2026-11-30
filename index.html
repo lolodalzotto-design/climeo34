@@ -2135,9 +2135,28 @@ section>.centered{position:relative;z-index:2}
     font-size: 1.05rem;
   }
   #hero .steam-highlight { white-space: normal; }
-  #hero .hero-photo { height: 132px !important; }
+  #hero .hero-photo { height: clamp(250px, 76vw, 380px) !important; }
   #hero .hero-steam-badge { margin: 8px auto 0 !important; padding: 8px 12px !important; }
   #hero .hero-actions { margin-bottom: 12px !important; }
+}
+
+
+/* Ajustements mobile : visuel lisible et contenu contenu dans la fenêtre. */
+@media (max-width: 900px) {
+  #hero .hero-image-wrap { width: 100%; max-width: 480px; transform: none !important; }
+  #hero .hero-photo { max-width: 100%; }
+  .hero-inner > *, .hero-mini-calc > *, .footer-inner > * { min-width: 0; }
+}
+@media (max-width: 480px) {
+  #hero .hero-title { font-size: clamp(1.6rem, 6.4vw, 2rem) !important; line-height: 1.15 !important; }
+  #hero .hero-inner { gap: 20px !important; }
+  .hero-form-wrap { padding: 20px 16px; }
+  .hero-mini-calc { gap: 12px; }
+  .hero-actions a { max-width: 100%; white-space: normal; }
+  .faq-q { gap: 12px; }
+  .faq-q > span:first-child { min-width: 0; }
+  .footer-inner { gap: 24px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
 }
 
 </style>
