@@ -1315,8 +1315,8 @@ footer { background: #001E5A; padding: 48px 6% 28px; }
   .hero-title { font-size: 2rem; }
   .hero-actions { flex-direction: column; }
   .hero-actions a { width: 100%; text-align: center; justify-content: center; }
-  /* Le dock téléphone/WhatsApp est fixe à droite : le titre et le chapô s'arrêtent avant. */
-  #hero .hero-title, #hero .hero-lead { padding-right: 72px; }
+  /* Le dock téléphone/WhatsApp est fixe à droite : le titre, le prix et le chapô s'arrêtent avant. */
+  #hero .hero-title, #hero .hero-lead, #hero .hero-price { padding-right: 72px; }
   .problems { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
   .pricing { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
@@ -1417,8 +1417,10 @@ footer { background: #001E5A; padding: 48px 6% 28px; }
 .split-stepper{display:inline-flex;align-items:center;justify-content:center;gap:12px}
 .split-stepper button{width:34px;height:34px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.15rem;cursor:pointer;transition:.2s ease}
 .split-stepper button:hover{background:rgba(255,255,255,.18);transform:scale(1.06)}
-.split-count{min-width:62px;text-align:center;color:#fff;font-family:var(--font-head);font-weight:800}
-.split-count small{display:block;font:400 .62rem var(--font-body);color:rgba(255,255,255,.5)}
+.split-count{min-width:62px;text-align:center;color:#fff;font-family:var(--font-head);font-weight:800;white-space:nowrap}
+.hero-mini-calc .split-count{font-size:1.55rem;line-height:1}
+.hero-mini-calc .split-count strong{font-weight:800;letter-spacing:-.03em}
+.split-count small{display:inline;margin-left:.22em;font:800 .78rem var(--font-head);letter-spacing:.02em;color:rgba(255,255,255,.92)}
 .calc-result{text-align:right}.calc-price{display:block;color:var(--brand-light);font:800 1.7rem/1 var(--font-head)}
 .calc-detail{display:block;margin-top:4px;color:rgba(255,255,255,.5);font-size:.66rem}
 .calc-open{grid-column:1/-1;width:100%;border:0;border-radius:10px;padding:11px 16px;background:var(--cta);color:#fff;font:700 .82rem var(--font-head);cursor:pointer;transition:.2s ease}
@@ -2200,6 +2202,73 @@ section>.centered{position:relative;z-index:2}
   .hero-urgency { top: 76px; max-width: calc(100% - 28px); text-align: center; }
 }
 
+/* Prix du diagnostic — héros. Le libellé reprend le badge déjà présent : « Diagnostic 110 € TTC ». */
+#hero .hero-title { margin-bottom: 10px; }
+#hero .hero-lead { margin-bottom: 14px !important; }
+#hero .hero-actions { margin-bottom: 16px !important; }
+.hero-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 0.5em;
+  margin: 0 0 12px;
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  line-height: 1;
+  max-width: 650px;
+}
+.hero-price-kicker {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  color: rgba(255,255,255,.92);
+}
+.hero-price-amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  white-space: nowrap;
+}
+.hero-price-value {
+  font-weight: 800;
+  font-size: clamp(2.6rem, 3.3vw, 3.2rem);
+  letter-spacing: -0.045em;
+  color: #8ED8FA;
+  line-height: 0.9;
+}
+.hero-price-ttc {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  color: #8ED8FA;
+}
+.hero-price .price-note {
+  color: rgba(255,255,255,.88);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+@media (max-width: 900px) {
+  .hero-content { display: flex; flex-direction: column; }
+  /* Le prix est déjà affiché en grand sous le bouton : le badge du visuel ferait double emploi. */
+  .hero-steam-badge { display: none !important; }
+  /* Sous le bouton d'appel, encore dans le premier écran, avant le titre. */
+  .hero-price { order: -1; margin: 2px 0 8px; gap: 0.4em; }
+  .hero-price-kicker { font-size: 0.95rem; }
+  .hero-price-value { font-size: 2.25rem; }
+  .hero-price-ttc { font-size: 1.05rem; }
+}
+@media (max-width: 900px) and (max-height: 720px) {
+  /* Écran court : illustration un peu plus petite, bouton vert dégagé des pastilles à droite. */
+  .hero-image-wrap { max-width: 292px; margin-inline: auto; }
+  .hero-mobile-call {
+    width: min(248px, 100%);
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
 </style>
 <script>
 function gtag_report_conversion(url) {
@@ -2254,10 +2323,13 @@ function gtag_report_conversion(url) {
         <span class="hero-title-line"><span>Dépannage climatisation à Montpellier</span></span><br>
         <span class="accent">intervention rapide, Hérault</span>
       </h1>
+      <p class="hero-price hero-reveal r2">
+        <span class="hero-price-kicker">Diagnostic</span>
+        <span class="hero-price-amount"><span class="hero-price-value">110 €</span><span class="hero-price-ttc">TTC</span><a href="#footnote-frais" class="price-note">*</a></span>
+      </p>
       <p class="hero-lead hero-reveal r3">
         Dépannage et réparation d’une clim réversible : elle ne chauffe plus ou ne refroidit plus.
         Climeo34 se déplace <strong>rapidement</strong> à Montpellier et alentours pour un diagnostic.
-        <strong>Diagnostic : 110 € TTC<a href="#footnote-frais" class="price-note">*</a>.</strong>
         Des frais de déplacement peuvent s’ajouter.
         <strong>06 03 25 76 79</strong>
       </p>
