@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Vérifie le barème split Climeo34 : 140 € puis 90 € par split supplémentaire.
+"""Vérifie le barème split Climeo34 : 120 € puis 90 € par split supplémentaire.
 
-Totaux : n=1 → 140, n=2 → 230, n=3 → 320, n=4 → 410.
-Le script échoue si une ancienne référence tarifaire (120 / 210 / 300)
+Totaux : n=1 → 120, n=2 → 210, n=3 → 300, n=4 → 390.
+Le script échoue si une ancienne référence tarifaire (140 / 230 / 320)
 subsiste, ou si un chiffre hors tarif (CSS, images, diagnostic +30 €)
 a été modifié dans les fichiers contrôlés.
 """
@@ -14,24 +14,24 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {1: 140, 2: 230, 3: 320, 4: 410, 12: 1130}
+EXPECTED = {1: 120, 2: 210, 3: 300, 4: 390, 12: 1110}
 
 STALE = [
-    r"120 €",
-    r"120€",
-    r"120&nbsp;€",
-    r"120 euros",
-    r"210 €",
-    r"210&nbsp;€",
-    r"300 €",
-    r"300&nbsp;€",
-    r'"price": "120"',
-    r'"price": "210"',
-    r'"price": "300"',
-    r"<strong>120</strong><span>€",
-    r"<strong>210</strong><span>€",
-    r"<strong>300</strong><span>€",
-    r"120 \+ \((?:splitCount|nbSplits) - 1\) \* 90",
+    r"140 €",
+    r"140€",
+    r"140&nbsp;€",
+    r"140 euros",
+    r"230 €",
+    r"230&nbsp;€",
+    r"320 €",
+    r"320&nbsp;€",
+    r'"price": "140"',
+    r'"price": "230"',
+    r'"price": "320"',
+    r"<strong>140</strong><span>€",
+    r"<strong>230</strong><span>€",
+    r"<strong>320</strong><span>€",
+    r"140 \+ \((?:splitCount|nbSplits) - 1\) \* 90",
     r"\* 190",
     r"190 €",
     r"190€",
@@ -63,7 +63,7 @@ PRESERVED = {
 def price(n: int) -> int:
     if n < 1:
         raise ValueError(n)
-    return 140 + (n - 1) * 90
+    return 120 + (n - 1) * 90
 
 
 def site_texts() -> list[tuple[str, str]]:
@@ -93,7 +93,7 @@ def main() -> int:
                 line = text[: match.start()].count("\n") + 1
                 errors.append(f"référence périmée {rel}:{line} /{pat}/")
 
-    formula = re.compile(r"140 \+ \((splitCount|nbSplits) - 1\) \* 90")
+    formula = re.compile(r"120 \+ \((splitCount|nbSplits) - 1\) \* 90")
     for rel in FORMULA_FILES:
         text = texts[rel]
         found = formula.findall(text)
@@ -103,39 +103,39 @@ def main() -> int:
         for name in needed:
             if name not in found:
                 errors.append(f"formule {name} absente de {rel}")
-        for n, total in ((1, 140), (2, 230), (3, 320), (4, 410)):
+        for n, total in ((1, 120), (2, 210), (3, 300), (4, 390)):
             for var in found:
                 local = {var: n}
-                got = eval(f"140 + ({var} - 1) * 90", {}, local)  # noqa: S307 — expression figée
+                got = eval(f"120 + ({var} - 1) * 90", {}, local)  # noqa: S307 — expression figée
                 if got != total:
                     errors.append(f"{rel} {var} n={n} → {got}")
 
     for rel in OFFER_FILES:
         text = texts[rel]
-        for amount in ("140", "230", "320"):
+        for amount in ("120", "210", "300"):
             token = f'"price": "{amount}"'
             if token not in text:
                 errors.append(f"{rel} sans {token}")
             card = f"<strong>{amount}</strong><span>€</span>"
             if card not in text:
                 errors.append(f"{rel} sans carte {card}")
-        if "1 split : 140 € TTC, 2 splits : 230 € TTC, 3 splits : 320 € TTC" not in text:
-            errors.append(f"{rel} FAQ/JSON-LD sans le trio 140/230/320")
+        if "1 split : 120 € TTC, 2 splits : 210 € TTC, 3 splits : 300 € TTC" not in text:
+            errors.append(f"{rel} FAQ/JSON-LD sans le trio 120/210/300")
 
     home = texts["index.html"]
-    if 'id="calc-price">140 €' not in home or 'value="140 € TTC"' not in home:
-        errors.append("calculateur d'accueil : valeur initiale différente de 140 €")
-    if "230 € pour deux splits et 320 € pour trois splits" not in home:
+    if 'id="calc-price">120 €' not in home or 'value="120 € TTC"' not in home:
+        errors.append("calculateur d'accueil : valeur initiale différente de 120 €")
+    if "210 € pour deux splits et 300 € pour trois splits" not in home:
         errors.append("accueil : totaux 2 et 3 splits absents")
     if "puis 90 € TTC par split supplémentaire" not in home and "90 € TTC par split supplémentaire" not in home:
         errors.append("accueil : le palier 90 € a disparu")
 
     blog = texts["blog/prix-entretien-climatisation-montpellier.html"]
     for snippet in (
-        "140 € TTC pour le premier split puis 90 € TTC par split supplémentaire",
-        "1 split : 140 € TTC",
-        "2 splits : 230 € TTC",
-        "3 splits : 320 € TTC",
+        "120 € TTC pour le premier split puis 90 € TTC par split supplémentaire",
+        "1 split : 120 € TTC",
+        "2 splits : 210 € TTC",
+        "3 splits : 300 € TTC",
     ):
         if snippet not in blog:
             errors.append(f"article prix sans {snippet!r}")
@@ -152,10 +152,10 @@ def main() -> int:
             print(" -", err)
         return 1
 
-    print("OK barème 140 + 90 × (n-1)")
+    print("OK barème 120 + 90 × (n-1)")
     for n in (1, 2, 3, 4):
         print(f"  {n} split(s) = {price(n)} €")
-    print(f"  {len(texts)} fichiers inspectés, aucune référence 120/210/300 € tarifaire")
+    print(f"  {len(texts)} fichiers inspectés, aucune référence 140/230/320 € tarifaire")
     return 0
 
 
