@@ -1,12 +1,15 @@
 /* Climeo34 — GA4 behavioural + lead tracking
  * No form values or personal data are sent to analytics.
  *
- * WhatsApp and Instagram Ads send_to labels live only here.
- * Phone clicks stay on AW-18153085489/_jEBCKeo7q0cELG0iNBD.
- * Consent Mode v2 is applied by gtag itself.
+ * Google Ads send_to labels for clicks live only here:
+ * - tel:  → CLIMEO_PHONE_CONV (once per click, transport_type beacon)
+ * - WhatsApp → CLIMEO_WA_CONV
+ * - Instagram → CLIMEO_IG_CONV
+ * Consent Mode v2 is applied by gtag itself. This file does not change it.
  */
 window.CLIMEO_WA_CONV = 'AW-18153085489/CAnFCL70vr4dELG0iNBD';
 window.CLIMEO_IG_CONV = 'AW-18153085489/K5T1CMH0vr4dELG0iNBD';
+window.CLIMEO_PHONE_CONV = 'AW-18153085489/9P0vCNDQzcYdELG0iNBD';
 
 (function () {
   'use strict';
@@ -87,6 +90,17 @@ window.CLIMEO_IG_CONV = 'AW-18153085489/K5T1CMH0vr4dELG0iNBD';
     if (extra && extra.value != null) payload.value = extra.value;
     if (extra && extra.currency) payload.currency = extra.currency;
     window.gtag('event', 'conversion', payload);
+  }
+
+  /* tel: navigation must not wait on the hit. Beacon sends without blocking,
+     and the guard no-ops when consent kept gtag from being defined. */
+  function firePhoneAdsConversion() {
+    if (typeof window.gtag !== 'function') return;
+    if (!isAdsLabel(window.CLIMEO_PHONE_CONV)) return;
+    window.gtag('event', 'conversion', {
+      send_to: window.CLIMEO_PHONE_CONV,
+      transport_type: 'beacon'
+    });
   }
 
   function trackLead(source, formId) {
@@ -184,7 +198,14 @@ window.CLIMEO_IG_CONV = 'AW-18153085489/K5T1CMH0vr4dELG0iNBD';
       if (!type) return;
       var params = { cta_type: type, cta_location: locationLabel(el), cta_text: safeText(el) };
       track('cta_click', params);
-      if (type === 'phone') track('phone_click', params);
+      if (type === 'phone') {
+        track('phone_click', params);
+        /* One conversion per click, even if this script is included twice. */
+        if (!event.__climeoPhoneAdsSent) {
+          event.__climeoPhoneAdsSent = true;
+          firePhoneAdsConversion();
+        }
+      }
       else if (type === 'whatsapp') {
         track('whatsapp_click', params);
         fireAdsConversion(window.CLIMEO_WA_CONV, { value: 1.0, currency: 'EUR' });
