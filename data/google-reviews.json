@@ -1,21 +1,21 @@
 {
-  "fetched_at": "2026-12-08T16:05:05Z",
+  "fetched_at": "2026-12-09T18:34:26Z",
   "count": 67,
   "rating": 5,
   "reviews": [
-    {
-      "name": "clément Fajolles",
-      "text": "Très satisfait de la prestation de Laurent pour la révision de notre climatisation ! Il est ponctuel, efficace et très pro, je referai appel à lui sans problème.",
-      "relTime": "il y a 2 semaines",
-      "rating": 5,
-      "time": 1795200610000
-    },
     {
       "name": "Maëlle",
       "text": "Laurent est très sympathique, professionnel et efficace. L'entretien de la clim a été réalisé rapidement et avec beaucoup de sérieux. Rien à redire, nous sommes très satisfaits. Je recommande sans hésiter !",
       "relTime": "il y a 2 semaines",
       "rating": 5,
       "time": 1795174809000
+    },
+    {
+      "name": "Maxime Navarro",
+      "text": "Un vrai nettoyage de climatisation en profondeur. Travail qualitatif en comparaison à certaines entreprises locales dominant le marché. Merci à Laurent pour son intervention, sa gentilesse, ses explications et disponibilité. Je recommande",
+      "relTime": "il y a 3 mois",
+      "rating": 5,
+      "time": 1788447744000
     },
     {
       "name": "Mathieu Le",
