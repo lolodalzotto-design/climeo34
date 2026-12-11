@@ -1,6 +1,41 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- Google Consent Mode v2 — Default denied -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'analytics_storage': 'denied',
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'wait_for_update': 500,
+  'url_passthrough': true,
+  'ads_data_redaction': true
+});
+gtag('set', 'url_passthrough', true);
+gtag('set', 'ads_data_redaction', true);
+try {
+  if (localStorage.getItem('cookies') === 'accepted') {
+    gtag('consent', 'update', {
+      'analytics_storage': 'granted',
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'granted'
+    });
+  }
+} catch (e) {}
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JSCNCLBQEB"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-JSCNCLBQEB');
+  gtag('config', 'AW-18153085489');
+</script>
+
   <base href="https://raw.githubusercontent.com/lolodalzotto-design/climeo34/main/previews/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,6 +123,6 @@ Mudaison (34130), intervention Montpellier et Hérault<br>
 <a href="tel:+33603257679">06 03 25 76 79</a> · <a href="mailto:lolo.dalzotto@gmail.com">lolo.dalzotto@gmail.com</a> · <a href="https://climeo34.fr/">https://climeo34.fr/</a></p></div></footer>
   <script>const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));</script>
 
-<script src="/analytics-tracking.js" defer></script>
+<script src="https://climeo34.fr/analytics-tracking.js?v=20261206-1" defer></script>
 </body>
 </html>
