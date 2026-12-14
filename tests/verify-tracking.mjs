@@ -7,7 +7,9 @@
 import { chromium } from 'playwright-core';
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8765';
-const PHONE = 'AW-18153085489/_jEBCKeo7q0cELG0iNBD';
+const PHONE = 'AW-18153085489/9P0vCNDQzcYdELG0iNBD';
+const PHONE_LABEL = '9P0vCNDQzcYdELG0iNBD';
+const RETIRED_PHONE = '_jEBCKeo' + '7q0cELG0iNBD';
 const FORM = 'AW-18153085489/tsRgCPyp7q0cELG0iNBD';
 const WA = 'AW-18153085489/CAnFCL70vr4dELG0iNBD';
 const IG = 'AW-18153085489/K5T1CMH0vr4dELG0iNBD';
@@ -156,7 +158,7 @@ async function checkLinks(page, context, hits, expected) {
     ig: document.querySelectorAll('a[href*="instagram.com"]').length,
     igUmami: document.querySelectorAll('a[href*="instagram.com"][data-umami-event="click_instagram"]').length,
     mailUmami: document.querySelectorAll('a[href^="mailto:"][data-umami-event="click_email"]').length,
-    waPhone: document.querySelectorAll('a[href*="wa.me"][onclick*="_jEBCKeo7q0cELG0iNBD"]').length,
+    waPhone: document.querySelectorAll('a[href*="wa.me"][onclick*="' + '_jEBCKeo' + '7q0cELG0iNBD"], a[href*="wa.me"][onclick*="9P0vCNDQzcYdELG0iNBD"]').length,
     labels: { wa: window.CLIMEO_WA_CONV, ig: window.CLIMEO_IG_CONV },
   }));
   if (counts.tel !== expected.tel) failures.push('tel count ' + counts.tel + ' != ' + expected.tel);
@@ -195,8 +197,9 @@ async function checkLinks(page, context, hits, expected) {
     const bad = conversions(ev, WA).length + conversions(ev, IG).length + conversions(ev, FORM).length;
     if (ga(ev, 'phone_click').length !== 1) return probing ? false : 'phone_click ' + ga(ev, 'phone_click').length;
     if (phoneConv.length !== 1) return probing ? false : 'phone conversion ' + phoneConv.length;
+    if (!phoneConv[0] || phoneConv[0][2].transport_type !== 'beacon') return probing ? false : 'phone transport ' + (phoneConv[0] ? JSON.stringify(phoneConv[0][2]) : 'missing');
     if (bad) return probing ? false : 'unexpected ads label';
-    if (!netHas(fresh, '_jEBCKeo7q0cELG0iNBD').length) return probing ? false : 'no phone network request';
+    if (!netHas(fresh, PHONE_LABEL).length) return probing ? false : 'no phone network request';
     if (!netHas(fresh, 'phone_click').length) return probing ? false : 'no phone_click request';
     if (netHas(fresh, 'CAnFCL70vr4dELG0iNBD').length || netHas(fresh, 'K5T1CMH0vr4dELG0iNBD').length) return 'wa/ig label on tel';
     return probing ? true : null;
@@ -213,7 +216,7 @@ async function checkLinks(page, context, hits, expected) {
     const body = nets.map(blobOf).join('\n');
     if (!/value(?:=|%3D|":)1(\.0)?\b/.test(body) && !/value%22?%3A1/.test(body)) return probing ? false : 'wa request missing value 1.0 :: ' + body.slice(0, 400);
     if (!/EUR/.test(body)) return probing ? false : 'wa request missing EUR';
-    if (netHas(fresh, '_jEBCKeo7q0cELG0iNBD').length) return 'phone label request on whatsapp';
+    if (netHas(fresh, PHONE_LABEL).length || netHas(fresh, RETIRED_PHONE).length) return 'phone label request on whatsapp';
     if (!netHas(fresh, 'whatsapp_click').length) return probing ? false : 'no whatsapp_click request';
     return probing ? true : null;
   });
@@ -303,7 +306,7 @@ async function runExit(page, hits) {
   if (!ok || conversions(ev, FORM).length !== 1) failures.push('exit conversion ' + JSON.stringify(ev).slice(0, 600));
   if (conversions(ev, PHONE).length) failures.push('exit still uses the phone label');
   if (!netHas(fresh, 'tsRgCPyp7q0cELG0iNBD').length) failures.push('exit network missing form label ' + JSON.stringify(summarize(fresh)));
-  if (netHas(fresh, '_jEBCKeo7q0cELG0iNBD').length) failures.push('exit network used the phone label');
+  if (netHas(fresh, PHONE_LABEL).length || netHas(fresh, RETIRED_PHONE).length) failures.push('exit network used the phone label');
   return failures;
 }
 
