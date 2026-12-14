@@ -138,7 +138,7 @@
 
   function privacyHref() {
     if (document.getElementById('confidentialite')) return '#confidentialite';
-    return '/#confidentialite';
+    return '/confidentialite/';
   }
 
   function onPrivacyClick(event) {
