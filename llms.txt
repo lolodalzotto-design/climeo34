@@ -1,18 +1,25 @@
 # Climeo34
 
-> Climeo34 est une entreprise basée à Mudaison (34130) qui propose le nettoyage professionnel de climatisations murales à la vapeur à Montpellier et dans les communes voisines.
+> Climeo34 est une entreprise basée à Mudaison (34130) qui propose l’entretien et le nettoyage de climatisations, le dépannage et l’installation à Montpellier et dans les communes voisines.
 
-Pour un split standard, le premier nettoyage coûte 120 € TTC, groupe extérieur inclus, puis 90 € TTC par split supplémentaire. Des frais de déplacement ou un nombre minimum de splits peuvent s’appliquer selon le secteur. Le tarif est annoncé avant l’intervention.
+Entretien : pour un split standard, le premier nettoyage coûte 120 € TTC, groupe extérieur inclus, puis 90 € TTC par split supplémentaire. Des frais de déplacement ou un nombre minimum de splits peuvent s’appliquer selon le secteur. Le tarif est annoncé avant l’intervention.
+
+Dépannage : intervention 24h/24 7j/7. Diagnostic 110 € TTC. Des frais de déplacement peuvent s’ajouter. Page : https://climeo34.fr/depannage-climatisation-montpellier/
+
+Installation : devis pour une climatisation réversible à Montpellier et alentours. Page : https://climeo34.fr/installation-climatisation-montpellier/
 
 ## Prestation et tarifs
 
 - [Nettoyage de climatisation à Montpellier](https://climeo34.fr/nettoyage-clim-montpellier/) : prestation, tarifs et conditions locales.
+- [Dépannage climatisation à Montpellier](https://climeo34.fr/depannage-climatisation-montpellier/) : 24h/24 7j/7, diagnostic 110 € TTC.
+- [Installation climatisation à Montpellier](https://climeo34.fr/installation-climatisation-montpellier/) : devis d’installation.
 - [Déroulement du nettoyage](https://climeo34.fr/blog/deroulement-nettoyage-climatisation.html) : étapes de l’intervention.
 - [Conditions de déplacement](https://climeo34.fr/#footnote-frais) : frais éventuels et nombre minimum de splits selon le secteur.
 
 ## Communes desservies
 
 - [Montpellier](https://climeo34.fr/nettoyage-clim-montpellier/)
+- [Mauguio](https://climeo34.fr/nettoyage-clim-mauguio/)
 - [Palavas-les-Flots](https://climeo34.fr/nettoyage-clim-palavas/)
 - [Carnon-Plage](https://climeo34.fr/nettoyage-clim-carnon/)
 - [La Grande-Motte](https://climeo34.fr/nettoyage-clim-la-grande-motte/)
@@ -41,6 +48,7 @@ Pour un split standard, le premier nettoyage coûte 120 € TTC, groupe extérie
 - [Entretien d’une climatisation gainable](https://climeo34.fr/blog/entretien-climatisation-gainable.html)
 - [Locataire ou propriétaire](https://climeo34.fr/blog/entretien-climatisation-locataire-proprietaire.html)
 - [Entretenir sa climatisation soi-même](https://climeo34.fr/blog/entretenir-sa-climatisation-soi-meme.html)
+- [Climatisation Airbnb à Montpellier](https://climeo34.fr/blog/airbnb-climatisation-montpellier.html)
 
 ## Instagram
 
@@ -49,4 +57,5 @@ Le profil est [instagram.com/climeo34](https://www.instagram.com/climeo34/). L�
 ## Autres pages
 
 - [Dépannage climatisation à Montpellier](https://climeo34.fr/depannage-climatisation-montpellier/) : clim réversible qui ne chauffe ou ne refroidit plus. Diagnostic 110 € TTC. Des frais de déplacement peuvent s’ajouter.
+- [Installation climatisation à Montpellier](https://climeo34.fr/installation-climatisation-montpellier/)
 - [Conseils sur l’entretien des climatisations](https://climeo34.fr/blog/)
