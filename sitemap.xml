@@ -38,6 +38,13 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://climeo34.fr/nettoyage-clim-mauguio/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Page dépannage -->
   <url>
     <loc>https://climeo34.fr/depannage-climatisation-montpellier/</loc>
@@ -106,6 +113,13 @@
   <url>
     <loc>https://climeo34.fr/blog/entretenir-sa-climatisation-soi-meme.html</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://climeo34.fr/blog/airbnb-climatisation-montpellier.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
