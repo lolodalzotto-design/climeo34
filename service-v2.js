@@ -1,4 +1,4 @@
-/* Climeo34 — pages service V2 : le flux d'air est en CSS.
+/* Climeo34 — pages service V2.
  * home-v2.js gère déjà header, progression et révélations.
  */
 (function () {
