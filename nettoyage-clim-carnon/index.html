@@ -258,7 +258,7 @@ try {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://climeo34.fr"},
+    {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://climeo34.fr/"},
     {"@type": "ListItem", "position": 2, "name": "Nettoyage clim Carnon", "item": "https://climeo34.fr/nettoyage-clim-carnon/"}
   ]
 }
@@ -488,26 +488,30 @@ footer a:hover{color:white;}
 }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c413569a-f857-48f2-8357-5c594c7e5817"></script>
+<link rel="stylesheet" href="/site-nav.css?v=20261221a">
 </head>
-<body>
+<body class="city-landing">
 
-<nav id="nav" role="navigation" aria-label="Navigation principale">
-  <a href="https://climeo34.fr" class="nav-logo" aria-label="Climeo34 — Accueil">
+<header class="site-header">
+<nav id="nav" class="nav" role="navigation" aria-label="Navigation principale">
+  <a href="/" class="nav-logo" aria-label="Climeo34 — Accueil">
     <img src="/logo_transparent.png" alt="Logo Climeo34" height="56" width="160">
   </a>
-  <ul class="nav-links" id="nav-links">
-    <li><a href="#avant-apres">Avant / Après</a></li>
-    <li><a href="#problemes">Pourquoi ?</a></li>
-    <li><a href="#tarifs">Tarifs</a></li>
-    <li><a href="https://maps.app.goo.gl/kad8NLF7N8Bi8GSPA?g_st=ac" target="_blank" rel="noopener noreferrer">Avis clients</a></li>
+  <ul class="nav-links navlinks" id="nav-links">
+    <li><a href="/" aria-current="page">Entretien</a></li>
+    <li><a href="/depannage-climatisation-montpellier/">Dépannage</a></li>
+    <li><a href="/installation-climatisation-montpellier/">Installation</a></li>
+    <li><a href="#avis">Avis clients</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="/blog/">Blog</a></li>
-    <li><a href="https://wa.me/33603257679" class="nav-cta" target="_blank" rel="noopener">Devis gratuit</a></li>
+    <li><a href="https://wa.me/33603257679" class="nav-cta" target="_blank" rel="noopener">WhatsApp</a></li>
   </ul>
   <div class="nav-burger" id="burger" onclick="toggleMenu()" aria-label="Menu" role="button" tabindex="0">
     <span></span><span></span><span></span>
   </div>
 </nav>
+<nav class="service-switch" aria-label="Changer de service"><a href="/" aria-current="page">Entretien</a><a href="/depannage-climatisation-montpellier/">Dépannage</a><a href="/installation-climatisation-montpellier/">Installation</a></nav>
+</header>
 
 <header id="hero">
   <div class="hero-bg" aria-hidden="true">
@@ -794,7 +798,7 @@ Mudaison (34130), intervention Montpellier et Hérault<br>
   <p class="cta-reassurance">Technicien certifié · Hérault (34) · Carnon-Plage (34130) · Littoral héraultais</p>
 </section>
 
-<footer>
+<footer><nav class="footer-services" aria-label="Services"><a href="/">Entretien</a><a href="/depannage-climatisation-montpellier/">Dépannage</a><a href="/installation-climatisation-montpellier/">Installation</a><a href="/blog/">Blog</a><a href="/confidentialite/">Confidentialité</a></nav>
   <p>Climeo34 - Nettoyage Climatisation Montpellier et Hérault<br>
 Mudaison (34130), intervention Montpellier et Hérault<br>
 <a href="tel:+33603257679">06 03 25 76 79</a> · <a href="mailto:lolo.dalzotto@gmail.com">lolo.dalzotto@gmail.com</a> · <a href="https://climeo34.fr/">https://climeo34.fr/</a></p>
@@ -861,5 +865,6 @@ function toggleFaq(btn) {
 
 <script src="/analytics-tracking.js?v=20261221-1" defer></script>
 <script src="/cookie-consent.js?v=20261221" defer></script>
+<script src="/site-nav.js?v=20261221a" defer></script>
 </body>
 </html>

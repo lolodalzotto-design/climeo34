@@ -1,0 +1,281 @@
+/* Climeo34 — navbar unifiée + commutation 3 services (mobile)
+ * Charte V2 : #001E5A / #3DAEE9 / #E0F3FF / blanc
+ */
+
+:root {
+  --sn-navy: #001E5A;
+  --sn-sky: #3DAEE9;
+  --sn-ice: #E0F3FF;
+  --sn-white: #ffffff;
+  --sn-switch-h: 40px;
+}
+
+.site-header {
+  display: contents;
+}
+
+/* Liens de service : état actif sobre */
+#nav .nav-links a[aria-current="page"],
+#nav .navlinks a[aria-current="page"],
+.nav .navlinks a[aria-current="page"] {
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--sn-sky);
+}
+
+body.home-v2 #nav .nav-links a[aria-current="page"] {
+  background: var(--sn-ice);
+  color: var(--sn-navy) !important;
+  border-radius: 999px;
+  padding: 6px 10px;
+  box-shadow: none;
+}
+
+body:not(.home-v2) .nav:not(.scrolled) .navlinks a[aria-current="page"] {
+  color: #fff !important;
+}
+
+body:not(.home-v2) .nav.scrolled .navlinks a[aria-current="page"],
+body.city-landing #nav .nav-links a[aria-current="page"] {
+  color: var(--sn-navy) !important;
+}
+
+#nav .nav-links,
+#nav .navlinks,
+.nav .navlinks {
+  list-style: none;
+}
+
+#nav .nav-links a:focus-visible,
+#nav .navlinks a:focus-visible,
+.service-switch a:focus-visible,
+.nav-burger:focus-visible,
+.burger:focus-visible {
+  outline: 2px solid var(--sn-sky);
+  outline-offset: 3px;
+}
+
+/* Compact desktop : 7 entrées sans débordement */
+@media (min-width: 769px) {
+  #nav .nav-links,
+  #nav .navlinks,
+  .nav .navlinks {
+    gap: 14px !important;
+    flex-wrap: nowrap;
+  }
+
+  #nav .nav-links a,
+  #nav .navlinks a,
+  .nav .navlinks a {
+    white-space: nowrap;
+    font-size: 0.78rem !important;
+  }
+
+  body.home-v2 #nav .nav-links {
+    gap: 16px !important;
+  }
+}
+
+/* Blog / pages article : burger plus tôt, 7 liens trop longs sous 1100px */
+@media (max-width: 1100px) {
+  body:not(.home-v2):not(.city-landing) .nav .navlinks,
+  body:not(.home-v2):not(.city-landing) #nav .navlinks {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--sn-navy);
+    border-radius: 17px;
+    padding: 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  body:not(.home-v2):not(.city-landing) .nav .navlinks.open,
+  body:not(.home-v2):not(.city-landing) #nav .navlinks.open {
+    display: flex;
+  }
+
+  body:not(.home-v2):not(.city-landing) .nav .burger,
+  body:not(.home-v2):not(.city-landing) #nav .burger {
+    display: block;
+  }
+}
+
+/* Barre 3 services : mobile uniquement */
+.service-switch {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .service-switch {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: fixed;
+    z-index: 998;
+    left: 0;
+    right: 0;
+    height: var(--sn-switch-h);
+    margin: 0;
+    padding: 0;
+    background: var(--sn-white);
+    border-bottom: 1px solid rgba(0, 30, 90, 0.08);
+    box-shadow: 0 6px 16px rgba(0, 30, 90, 0.04);
+  }
+
+  .service-switch a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 4px;
+    color: var(--sn-navy);
+    font-family: "Manrope", "Poppins", "Montserrat", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-right: 1px solid rgba(0, 30, 90, 0.08);
+  }
+
+  .service-switch a:last-child {
+    border-right: 0;
+  }
+
+  .service-switch a[aria-current="page"] {
+    background: var(--sn-ice);
+    color: var(--sn-navy);
+    box-shadow: inset 0 -2px 0 var(--sn-sky);
+  }
+
+  /* Accueil + pages service V2 : header collé en haut, 70px */
+  body.home-v2 .service-switch {
+    top: 70px;
+  }
+
+  body.home-v2 #hero {
+    padding-top: 118px !important;
+  }
+
+  body.home-v2 #nav .nav-links.open {
+    top: 114px !important;
+  }
+
+  /* Pages blog / villes au gabarit article : nav flottante */
+  body:not(.home-v2) .nav.service-nav-ready ~ .service-switch,
+  body:not(.home-v2) .service-switch {
+    top: 78px;
+    left: 12px;
+    right: 12px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  body:not(.home-v2) .hero {
+    padding-top: 132px !important;
+  }
+
+  body:not(.home-v2) .nav .navlinks.open,
+  body:not(.home-v2) #nav .navlinks.open {
+    top: 122px !important;
+  }
+
+  /* Pages villes landing (nav pleine largeur 64px) */
+  body.city-landing .service-switch {
+    top: 64px;
+    left: 0;
+    right: 0;
+    border-radius: 0;
+  }
+
+  body.city-landing #hero {
+    padding-top: 116px !important;
+  }
+
+  body.city-landing #nav .nav-links.open {
+    top: 104px !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .service-switch {
+    display: none !important;
+  }
+}
+
+/* Fil d'Ariane discret */
+.page-breadcrumb {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0 0 16px;
+}
+
+.page-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page-breadcrumb li:not(:last-child)::after {
+  content: "·";
+  margin-left: 8px;
+  opacity: 0.7;
+}
+
+.page-breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero .page-breadcrumb,
+.article-hero .page-breadcrumb {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero .page-breadcrumb a,
+.article-hero .page-breadcrumb a {
+  color: inherit;
+}
+
+.footer-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.footer-services a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.82rem;
+}
+
+body.city-landing .footer-services,
+body.city-landing .footer-services a {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+body:not(.home-v2):not(.city-landing) .footer-services {
+  width: min(1140px, calc(100% - 40px));
+  margin: 0 auto 16px;
+}
+
+body:not(.home-v2):not(.city-landing) .footer-services a {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+footer .footer-services {
+  width: 100%;
+}
+
+.footerline {
+  flex-wrap: wrap;
+}
