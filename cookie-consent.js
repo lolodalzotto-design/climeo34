@@ -9,6 +9,7 @@
 
   var STORAGE_KEY = 'cookies';
   var GA4_ID = 'G-JSCNCLBQEB';
+  var CLARITY_ID = 'zwj259hrs9';
   var CONSENT_WAIT_MS = 650;
   var bootedAt = Date.now();
   /* Déjà accordé avant le config gtag : le page_view automatique part en granted. */
@@ -43,6 +44,26 @@
   function updateConsent(state) {
     if (typeof window.gtag !== 'function') return;
     window.gtag('consent', 'update', state);
+  }
+
+  /* Microsoft Clarity : uniquement après accord cookies (localStorage ou clic Accepter).
+     Le snippet officiel n'est injecté qu'une fois, même si le script est réexécuté. */
+  function loadClarity() {
+    if (window.__climeoClarityLoaded) return;
+    if (document.querySelector && document.querySelector('script[src*="clarity.ms/tag/' + CLARITY_ID + '"]')) {
+      window.__climeoClarityLoaded = true;
+      return;
+    }
+    window.__climeoClarityLoaded = true;
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zwj259hrs9");
+  }
+
+  function loadClarityIfAccepted() {
+    if (readChoice() === 'accepted') loadClarity();
   }
 
   /* Le page_view initial part souvent en denied (G100). Après un accord,
@@ -180,6 +201,7 @@
     var alreadyGranted = ga4GrantedPageViewSent;
     writeChoice(value);
     updateConsent(value === 'accepted' ? GRANTED : DENIED);
+    if (value === 'accepted') loadClarity();
     if (value === 'accepted' && !alreadyGranted) {
       /* Si gtag n'a pas encore envoyé le hit, le consent update dans la file
          fait partir le page_view automatique en granted. On n'en ajoute un
@@ -278,6 +300,8 @@
     openPrivacyFromHash();
     window.addEventListener('resize', syncOffset);
   }
+
+  loadClarityIfAccepted();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

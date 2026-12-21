@@ -44,7 +44,7 @@ const staticFailures = [];
 for (const page of pages) {
   const html = page.html;
   if (!/gtag\(\s*'config'\s*,\s*'AW-18153085489'\s*\)/.test(html)) staticFailures.push(page.url + ' missing AW config');
-  if (!html.includes('/analytics-tracking.js?v=20261206-1')) staticFailures.push(page.url + ' missing shared tracker');
+  if (!html.includes('/analytics-tracking.js?v=20261221-1')) staticFailures.push(page.url + ' missing shared tracker');
   if (html.includes(OLD)) staticFailures.push(page.url + ' still has retired phone label');
   if (/gtag_report_conversion/.test(html)) staticFailures.push(page.url + ' still defines gtag_report_conversion');
   if (/<a\b[^>]*href\s*=\s*["']tel:[^"']*["'][^>]*onclick\s*=\s*["'][^"']*gtag/i.test(html)) {
