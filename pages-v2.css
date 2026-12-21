@@ -651,7 +651,8 @@ body.pages-v2 .article-cta strong {
 
 body.pages-v2 .article-toc ol {
   margin: 10px 0 0;
-  padding-left: 18px;
+  padding-left: 0;
+  list-style: none;
 }
 body.pages-v2 .article-toc a {
   color: var(--v2-navy);
