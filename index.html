@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="home-v2 js">
 <head>
 <!-- Google Consent Mode v2 — Default denied -->
 <script>
@@ -37,7 +37,15 @@ try {
 </script>
 
 <meta charset="UTF-8">
-<script>document.documentElement.classList.add('motion-ready');</script>
+<script>
+document.documentElement.classList.add('motion-ready');
+window.setTimeout(function () {
+  document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in, .v2-reveal').forEach(function (el) {
+    el.classList.add('visible');
+  });
+}, 1800);
+</script>
+<noscript><style>.fade-up,.fade-left,.fade-right,.scale-in,.hero-reveal,.v2-reveal{opacity:1!important;transform:none!important;animation:none!important}</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nettoyage et entretien climatisation Montpellier | Climeo34</title>
 <meta name="description" content="Nettoyage et entretien climatisation Montpellier à la vapeur : split, filtres, échangeur, turbine. Dès 120 € TTC, groupe extérieur inclus.">
@@ -324,7 +332,7 @@ try {
 <link rel="preload" as="image" href="hero-photo-11-aout.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -2369,19 +2377,20 @@ section>.centered{position:relative;z-index:2}
 .hero-content > .hero-form-wrap + .city-marquee{margin-top:14px}
 @media(max-width:700px){.hero-review-excerpts{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/home-v2.css?v=20261221">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c413569a-f857-48f2-8357-5c594c7e5817"></script>
 </head>
-<body>
+<body class="home-v2">
 <div id="scroll-progress"></div>
 
 <!-- NAV -->
 <nav id="nav" role="navigation" aria-label="Navigation principale">
   <a href="#" class="nav-logo" aria-label="Climeo34 — Climatisation Montpellier & Hérault">
-    <img class="logo-white" src="climeo34-logo-horizontal-white.png"
+    <img class="logo-white" src="assets/logo-climeo34-v2-light.svg"
          alt="Climeo34 — Nettoyage et entretien climatisation Montpellier Hérault"
-         height="24"
+         height="34"
          fetchpriority="high">
-    <img class="logo-color" src="climeo34-logo-horizontal.png" alt="Logo Climeo34" aria-hidden="true" height="24">
+    <img class="logo-color" src="assets/logo-climeo34-v2-dark.svg" alt="Logo Climeo34" aria-hidden="true" height="34">
   </a>
   <ul class="nav-links" id="nav-links">
     <li><a href="/">Nettoyage</a></li>
@@ -2965,8 +2974,8 @@ section>.centered{position:relative;z-index:2}
 
 <section id="prestation" aria-labelledby="t-prestation">
   <div class="centered">
-    <span class="s-tag">La prestation</span>
-    <h2 class="s-title" id="t-prestation">Nettoyage de climatisation à Montpellier et autour</h2>
+    <span class="s-tag v2-reveal">La prestation</span>
+    <h2 class="s-title v2-reveal d1" id="t-prestation">Nettoyage de climatisation à Montpellier et autour</h2>
     <p class="s-sub">Basée à Mudaison, Climeo34 nettoie les climatiseurs muraux à la vapeur à Montpellier et dans les communes voisines. Selon l’accessibilité, le nettoyage porte sur les filtres, l’échangeur, la turbine et le bac à condensats.</p>
     <p class="s-sub">Comptez <strong>120 € TTC pour le premier split standard, groupe extérieur inclus, puis 90 € TTC par split supplémentaire</strong>. Consultez les <a href="/nettoyage-clim-montpellier/#tarifs">tarifs à Montpellier</a> et les <a href="#footnote-frais">conditions de déplacement</a>.</p>
     <p class="s-sub">Climatisation en panne (elle ne refroidit plus, fuit, fait du bruit, affiche un code ou ne démarre plus) : <a href="/depannage-climatisation-montpellier/">dépannage climatisation à Montpellier</a>, diagnostic 110 € TTC. Des frais de déplacement peuvent s’ajouter.</p>
@@ -3070,8 +3079,8 @@ section>.centered{position:relative;z-index:2}
 
 <!-- CTA -->
 <section id="contact" aria-labelledby="t-contact">
-  <span class="s-tag" style="color:var(--brand-blue)">Prendre rendez-vous</span>
-  <h2 class="s-title" id="t-contact">Votre clim ne performe plus ? Appelez maintenant.</h2>
+  <span class="s-tag v2-reveal" style="color:var(--brand-blue)">Prendre rendez-vous</span>
+  <h2 class="s-title v2-reveal d1" id="t-contact">Votre clim ne performe plus ? Appelez maintenant.</h2>
   <p class="s-sub">Intervention sous 48h — à partir de 120 € TTC<a href="#footnote-frais" class="price-note">*</a> — premier split et groupe extérieur inclus.</p>
   
   <p class="s-sub">Climeo34 - Nettoyage Climatisation Montpellier et Hérault<br>
@@ -3160,9 +3169,9 @@ Mudaison (34130), intervention Montpellier et Hérault<br>
 <footer role="contentinfo">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img src="climeo34-logo-horizontal-white.png"
+      <img src="assets/logo-climeo34-v2-light.svg"
            alt="Climeo34 — Nettoyage désinfection climatisation Montpellier Hérault 34"
-           height="32" loading="lazy"
+           height="36" loading="lazy"
            class="footer-brand-logo">
       <p>Climeo34 - Nettoyage Climatisation Montpellier et Hérault<br>
 Mudaison (34130), intervention Montpellier et Hérault<br>
@@ -4255,6 +4264,7 @@ document.addEventListener('keydown', e => {
   });
 })();
 </script>
+<script src="/home-v2.js?v=20261221" defer></script>
 <script src="/analytics-tracking.js?v=20261221-1" defer></script>
 
 
