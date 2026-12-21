@@ -209,13 +209,12 @@ async function checkLinks(page, context, hits, expected) {
     const conv = conversions(ev, WA);
     if (ga(ev, 'whatsapp_click').length !== 1) return probing ? false : 'whatsapp_click ' + ga(ev, 'whatsapp_click').length;
     if (conv.length !== 1) return probing ? false : 'wa conversion ' + conv.length;
-    if (conv[0] && (Number(conv[0][2].value) !== 1 || conv[0][2].currency !== 'EUR')) return probing ? false : 'wa value/currency ' + JSON.stringify(conv[0][2]);
+    if (conv[0] && (conv[0][2].value != null || conv[0][2].currency != null)) return probing ? false : 'wa conversion should not send value';
     if (conversions(ev, PHONE).length || conversions(ev, IG).length) return 'phone or ig label on whatsapp';
     const nets = netHas(fresh, 'CAnFCL70vr4dELG0iNBD');
     if (!nets.length) return probing ? false : 'no wa network request';
     const body = nets.map(blobOf).join('\n');
-    if (!/value(?:=|%3D|":)1(\.0)?\b/.test(body) && !/value%22?%3A1/.test(body)) return probing ? false : 'wa request missing value 1.0 :: ' + body.slice(0, 400);
-    if (!/EUR/.test(body)) return probing ? false : 'wa request missing EUR';
+    if (/currency(?:=|%3D|":)EUR/.test(body) || /value(?:=|%3D|":)1(\.0)?\b/.test(body)) return 'wa request included value or currency';
     if (netHas(fresh, PHONE_LABEL).length || netHas(fresh, RETIRED_PHONE).length) return 'phone label request on whatsapp';
     if (!netHas(fresh, 'whatsapp_click').length) return probing ? false : 'no whatsapp_click request';
     return probing ? true : null;

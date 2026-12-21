@@ -208,7 +208,7 @@ window.CLIMEO_PHONE_CONV = 'AW-18153085489/9P0vCNDQzcYdELG0iNBD';
       }
       else if (type === 'whatsapp') {
         track('whatsapp_click', params);
-        fireAdsConversion(window.CLIMEO_WA_CONV, { value: 1.0, currency: 'EUR' });
+        fireAdsConversion(window.CLIMEO_WA_CONV);
       }
       else if (type === 'maps') track('maps_click', params);
       else if (type === 'reviews') track('reviews_click', params);
