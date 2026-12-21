@@ -56,7 +56,14 @@
   <!-- Blog -->
   <url>
     <loc>https://climeo34.fr/blog/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://climeo34.fr/blog/clim-reversible-ne-chauffe-plus-hiver.html</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
