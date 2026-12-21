@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="pages-v2 js">
 <head>
 <!-- Google Consent Mode v2 — Default denied -->
 <script>
@@ -295,10 +295,6 @@ try {
 
 <link rel="preload" as="image" href="/Homme-Nettoie-climatiseur.webp" fetchpriority="high">
 <link rel="preload" as="image" href="/logo_transparent.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-
 <style>
 :root {
   --navy: #001E5A; --navy-dark: #001249; --navy-50: #E0F3FF; --navy-100: #3DAEE9;
@@ -465,9 +461,12 @@ footer a:hover{color:white;}
 }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c413569a-f857-48f2-8357-5c594c7e5817"></script>
+<link rel="preload" as="image" href="/assets/clim-split-front.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/pages-v2.css?v=20261221a">
 <link rel="stylesheet" href="/site-nav.css?v=20261221a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="city-landing">
+<body class="pages-v2 city-landing">
 
 <header class="site-header">
 <nav id="nav" class="nav" role="navigation" aria-label="Navigation principale">
@@ -502,6 +501,8 @@ footer a:hover{color:white;}
   </div>
   <div class="hero-inner">
     <div class="hero-content">
+      <nav class="page-breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li><span aria-current="page">Mauguio</span></li></ol></nav>
+      
       <div class="hero-eyebrow">
         <div class="hero-dot"></div>
         <span>Mauguio (34130) — commune voisine de Mudaison</span>
@@ -511,14 +512,19 @@ footer a:hover{color:white;}
         <span class="accent">Mauguio</span><br>
         entretien de vos splits
       </h1>
+      <p class="hero-price">
+        <span class="hero-price-kicker">Entretien</span>
+        <span class="hero-price-amount"><span class="hero-price-value">120 €</span><span class="hero-price-ttc">TTC</span></span>
+        <span class="hero-price-extra">puis 90 € par split supplémentaire</span>
+      </p>
       <p class="hero-lead">
         Climeo34 nettoie les climatisations des maisons et appartements de Mauguio.
         Premier split <strong>120 € TTC</strong>, groupe extérieur inclus, puis <strong>90 € TTC</strong> par split supplémentaire.
         Carnon, sur le littoral de la même commune, a aussi une page dédiée.
       </p>
       <div class="hero-actions">
-        <a href="https://wa.me/33603257679" class="btn-primary" target="_blank" rel="noopener">Devis gratuit sur WhatsApp</a>
-        <a href="tel:+33603257679" class="btn-ghost">Appeler maintenant</a>
+        <a href="tel:+33603257679" class="btn-primary hero-phone-main">Appeler 06 03 25 76 79</a>
+        <a href="https://wa.me/33603257679" class="btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <div class="hero-kpis">
         <div class="kpi"><div class="kpi-val">120€</div><div class="kpi-label">Premier split TTC</div></div>
@@ -528,18 +534,17 @@ footer a:hover{color:white;}
       </div>
     </div>
     <div class="hero-image-wrap">
-      <picture>
-        <img src="/Homme-Nettoie-climatiseur.webp"
-          alt="Technicien Climeo34 pendant un nettoyage de climatisation à la vapeur"
-          class="hero-photo" width="1200" height="800"
-          loading="eager" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="hero-badge">✓ Technicien certifié<br>Mauguio &amp; est montpelliérain</div>
+      <figure class="hero-split">
+        <picture>
+          <source srcset="/assets/clim-split-front.webp" type="image/webp">
+          <img class="hero-split-unit" src="/assets/clim-split-front.png" width="962" height="367" alt="Unité intérieure de climatisation murale moderne, vue de face" fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
     </div>
   </div>
 </header>
 
-<section id="avant-apres">
+<section class="v2-reveal" id="avant-apres">
   <div class="centered">
     <span class="s-tag">Résultats concrets</span>
     <h2 class="s-title">Hier c'était noir.<br>Demain sera Climeo34.</h2>
@@ -573,7 +578,7 @@ footer a:hover{color:white;}
   </div>
 </section>
 
-<section id="problemes">
+<section class="v2-reveal" id="problemes">
   <div class="centered">
     <span class="s-tag">Mauguio · maisons et appartements</span>
     <h2 class="s-title">Pourquoi entretenir la clim<br>à Mauguio</h2>
@@ -620,7 +625,7 @@ footer a:hover{color:white;}
   <p class="s-sub" style="margin-top:36px;">Pour un entretien à Montpellier, voir <a href="/nettoyage-clim-montpellier/" style="color:var(--brand-blue);">nettoyage climatisation Montpellier</a>. Si l’appareil ne démarre plus, ne chauffe plus ou ne refroidit plus, voir <a href="/depannage-climatisation-montpellier/" style="color:var(--brand-blue);">dépannage climatisation Montpellier</a> (diagnostic 110 € TTC).</p>
 </section>
 
-<section id="tarifs">
+<section class="v2-reveal" id="tarifs">
   <div class="centered">
     <span class="s-tag">Tarifs Mauguio</span>
     <h2 class="s-title">Des prix fixes, sans surprise</h2>
@@ -662,7 +667,7 @@ footer a:hover{color:white;}
   <p class="pricing-note">Besoin d'un devis pour plus de 3 splits ? <a href="https://wa.me/33603257679" style="color:var(--brand-blue);">Contactez-nous sur WhatsApp</a>. Des frais de déplacement peuvent s’appliquer selon le secteur.</p>
 </section>
 
-<section id="avis">
+<section class="v2-reveal" id="avis">
   <div class="centered">
     <span class="s-tag">Témoignages</span>
     <h2 class="s-title">Ils ont fait confiance à Climeo34</h2>
@@ -696,7 +701,7 @@ footer a:hover{color:white;}
   </div>
 </section>
 
-<section id="faq">
+<section class="v2-reveal" id="faq">
   <div class="centered">
     <span class="s-tag">Questions fréquentes</span>
     <h2 class="s-title">Questions fréquentes<br>à Mauguio</h2>
@@ -747,7 +752,7 @@ footer a:hover{color:white;}
   </div>
 </section>
 
-<section id="cta-finale">
+<section class="v2-reveal" id="cta-finale">
   <span class="s-tag">Disponible maintenant</span>
   <h2>Votre clim entretenue<br>à Mauguio</h2>
   <p>Indiquez le nombre de splits et votre adresse. Le tarif et le créneau sont confirmés avant l’intervention. Résultat garanti ou remboursé.</p>
@@ -756,8 +761,8 @@ footer a:hover{color:white;}
 Mudaison (34130), intervention Montpellier et Hérault<br>
 <a href="tel:+33603257679" style="color:inherit">06 03 25 76 79</a> · <a href="mailto:lolo.dalzotto@gmail.com" style="color:inherit">lolo.dalzotto@gmail.com</a> · <a href="https://climeo34.fr/" style="color:inherit">https://climeo34.fr/</a></p>
   <div class="cta-actions">
-    <a href="https://wa.me/33603257679" class="btn-whatsapp" target="_blank" rel="noopener">Devis gratuit sur WhatsApp</a>
-    <a href="tel:+33603257679" class="btn-tel">06 03 25 76 79</a>
+    <a href="tel:+33603257679" class="btn-tel">Appeler 06 03 25 76 79</a>
+    <a href="https://wa.me/33603257679" class="btn-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
   </div>
   <p class="cta-reassurance">Technicien certifié · Hérault (34) · Mauguio (34130) · Mudaison</p>
 </section>
@@ -823,5 +828,6 @@ function toggleFaq(btn) {
 <script src="/analytics-tracking.js?v=20261221-1" defer></script>
 <script src="/cookie-consent.js?v=20261221" defer></script>
 <script src="/site-nav.js?v=20261221a" defer></script>
+<script src="/pages-v2.js?v=20261221a" defer></script>
 </body>
 </html>
