@@ -56,8 +56,14 @@
     navToc.appendChild(title);
     navToc.appendChild(list);
     var lead = article.querySelector(".lead");
-    if (lead && lead.nextSibling) article.insertBefore(navToc, lead.nextSibling);
-    else article.insertBefore(navToc, article.firstChild);
+    var figure = article.querySelector("figure");
+    if (document.body.classList.contains("blog-article-proto") && figure && figure.nextSibling) {
+      article.insertBefore(navToc, figure.nextSibling);
+    } else if (lead && lead.nextSibling) {
+      article.insertBefore(navToc, lead.nextSibling);
+    } else {
+      article.insertBefore(navToc, article.firstChild);
+    }
   }
 
   if (document.body.classList.contains("blog-article") || document.body.classList.contains("legal-page")) {
