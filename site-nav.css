@@ -30,12 +30,14 @@ body.home-v2 #nav .nav-links a[aria-current="page"] {
   box-shadow: none;
 }
 
-body:not(.home-v2) .nav:not(.scrolled) .navlinks a[aria-current="page"] {
+body:not(.home-v2):not(.pages-v2) .nav:not(.scrolled) .navlinks a[aria-current="page"] {
   color: #fff !important;
 }
 
 body:not(.home-v2) .nav.scrolled .navlinks a[aria-current="page"],
-body.city-landing #nav .nav-links a[aria-current="page"] {
+body.city-landing #nav .nav-links a[aria-current="page"],
+body.pages-v2 .nav .navlinks a[aria-current="page"],
+body.pages-v2 #nav .nav-links a[aria-current="page"] {
   color: var(--sn-navy) !important;
 }
 
@@ -154,8 +156,12 @@ body.city-landing #nav .nav-links a[aria-current="page"] {
   }
 
   /* Accueil + pages service V2 : header collé en haut, 70px */
-  body.home-v2 .service-switch {
+  body.home-v2 .service-switch,
+  body.pages-v2 .service-switch {
     top: 70px;
+    left: 0;
+    right: 0;
+    border-radius: 0;
   }
 
   body.home-v2 #hero {
@@ -166,37 +172,48 @@ body.city-landing #nav .nav-links a[aria-current="page"] {
     top: 114px !important;
   }
 
-  /* Pages blog / villes au gabarit article : nav flottante */
-  body:not(.home-v2) .nav.service-nav-ready ~ .service-switch,
-  body:not(.home-v2) .service-switch {
+  body.pages-v2 #hero,
+  body.pages-v2 .hero {
+    padding-top: 126px !important;
+  }
+
+  body.pages-v2 #nav .nav-links.open,
+  body.pages-v2 #nav .navlinks.open,
+  body.pages-v2 .nav .navlinks.open {
+    top: 114px !important;
+  }
+
+  /* Pages blog / villes au gabarit article : nav flottante (hors V2) */
+  body:not(.home-v2):not(.pages-v2) .nav.service-nav-ready ~ .service-switch,
+  body:not(.home-v2):not(.pages-v2) .service-switch {
     top: 78px;
     left: 12px;
     right: 12px;
     border-radius: 0 0 14px 14px;
   }
 
-  body:not(.home-v2) .hero {
+  body:not(.home-v2):not(.pages-v2) .hero {
     padding-top: 132px !important;
   }
 
-  body:not(.home-v2) .nav .navlinks.open,
-  body:not(.home-v2) #nav .navlinks.open {
+  body:not(.home-v2):not(.pages-v2) .nav .navlinks.open,
+  body:not(.home-v2):not(.pages-v2) #nav .navlinks.open {
     top: 122px !important;
   }
 
-  /* Pages villes landing (nav pleine largeur 64px) */
-  body.city-landing .service-switch {
+  /* Pages villes landing (nav pleine largeur 64px) hors V2 */
+  body.city-landing:not(.pages-v2) .service-switch {
     top: 64px;
     left: 0;
     right: 0;
     border-radius: 0;
   }
 
-  body.city-landing #hero {
+  body.city-landing:not(.pages-v2) #hero {
     padding-top: 116px !important;
   }
 
-  body.city-landing #nav .nav-links.open {
+  body.city-landing:not(.pages-v2) #nav .nav-links.open {
     top: 104px !important;
   }
 }
@@ -259,7 +276,9 @@ body.city-landing #nav .nav-links a[aria-current="page"] {
 }
 
 body.city-landing .footer-services,
-body.city-landing .footer-services a {
+body.city-landing .footer-services a,
+body.pages-v2 .footer-services,
+body.pages-v2 .footer-services a {
   color: rgba(255, 255, 255, 0.86);
 }
 
