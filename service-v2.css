@@ -260,17 +260,17 @@ body.home-v2.service-v2 .faq-cta-block {
 
 @media (max-width: 768px) {
   body.home-v2.service-v2 #hero {
-    /* Navbar 70px + barre services 40px : laisser de l’air autour de la photo. */
-    padding: 142px 20px 36px !important;
+    /* Navbar 70px + barre services 40px : plus d’air autour de la photo. */
+    padding: 182px 28px 40px !important;
   }
 
   body.home-v2.service-v2 .hero-inner {
-    gap: 28px !important;
+    gap: 44px !important;
   }
 
   body.home-v2.service-v2 .hero-image-wrap {
-    margin: 4px 0 8px;
-    padding: 6px 4px 10px;
+    margin: 10px 0 18px;
+    padding: 8px 10px 18px;
   }
 
   body.home-v2.service-v2 .hero-split {
@@ -278,7 +278,7 @@ body.home-v2.service-v2 .faq-cta-block {
   }
 
   body.home-v2.service-v2 .hero-split-unit {
-    max-height: 210px;
+    max-height: 198px;
     width: auto;
     max-width: 100%;
     margin: 0 auto;
