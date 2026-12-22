@@ -146,6 +146,66 @@ body.home-v2.service-v2 .hero-form-success p {
 
 body.home-v2.service-v2 #conseils { background: var(--v2-band); }
 
+/* Pannes courantes — cartes texte V2, page dépannage uniquement */
+body.home-v2.service-v2 #conseils.pannes-v2 .centered .s-sub {
+  margin-bottom: 14px;
+}
+
+body.home-v2.service-v2 #conseils.pannes-v2 .pannes-note {
+  margin-bottom: 0;
+}
+
+body.home-v2.service-v2 #conseils.pannes-v2 .pannes-note a {
+  color: var(--v2-navy);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.home-v2.service-v2 #conseils.pannes-v2 .pannes-grid {
+  align-items: stretch;
+}
+
+body.home-v2.service-v2 #conseils.pannes-v2 .home-service-card {
+  min-width: 0;
+}
+
+body.home-v2.service-v2 #conseils.pannes-v2 .home-service-card .card-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+body.home-v2.service-v2 #conseils.pannes-v2 .home-service-card h3 {
+  margin: 0 0 10px;
+}
+
+body.home-v2.service-v2 #conseils.pannes-v2 .home-service-card .card-main:focus-visible,
+body.home-v2.service-v2 #conseils.pannes-v2 .home-service-link:focus-visible,
+body.home-v2.service-v2 #conseils.pannes-v2 .pannes-note a:focus-visible {
+  outline: 2px solid #3DAEE9;
+  outline-offset: 3px;
+}
+
+body.home-v2.service-v2 #conseils.pannes-v2 .home-blog-all {
+  margin-top: 36px;
+}
+
+@media (max-width: 850px) {
+  body.home-v2.service-v2 #conseils.pannes-v2 .pannes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  body.home-v2.service-v2 #conseils.pannes-v2 .home-service-card .card-foot {
+    flex-wrap: wrap;
+  }
+}
+
 body.home-v2.service-v2 .home-blog-card {
   border: 1px solid var(--v2-line);
   border-radius: 18px;
