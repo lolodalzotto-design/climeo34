@@ -83,7 +83,8 @@ try {
     "addressLocality": "Mudaison",
     "postalCode": "34130",
     "addressRegion": "Occitanie",
-    "addressCountry": "FR"
+    "addressCountry": "FR",
+    "streetAddress": "1 Rue Lucien Neuwirth"
   },
   "areaServed": [
     {
@@ -176,7 +177,36 @@ try {
     "https://www.instagram.com/climeo34",
     "https://www.tiktok.com/@climeo34"
   ],
-  "priceRange": "90€ - 120€"
+  "priceRange": "90€ - 120€",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.6428681,
+    "longitude": 4.040989
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "opens": "08:30",
+      "closes": "17:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Thursday",
+      "opens": "08:30",
+      "closes": "16:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": "08:30",
+      "closes": "15:00"
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -294,7 +324,7 @@ try {
 </script>
 
 <link rel="preload" as="image" href="/nettoyage-clim-palavas-illustration.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/climeo34-logo-horizontal.png">
+<link rel="preload" as="image" href="/climeo34-logo-horizontal.webp" type="image/webp">
 <style>
 :root {
   --navy: #001E5A; --navy-dark: #001249; --navy-50: #E0F3FF; --navy-100: #3DAEE9;
@@ -462,7 +492,7 @@ footer a:hover{color:white;}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c413569a-f857-48f2-8357-5c594c7e5817"></script>
 <link rel="preload" as="image" href="/assets/clim-split-front.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/pages-v2.css?v=20261221d">
+<link rel="stylesheet" href="/pages-v2.css?v=20261223a">
 <link rel="stylesheet" href="/site-nav.css?v=20261221a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -472,7 +502,7 @@ footer a:hover{color:white;}
 <nav id="nav" class="nav" role="navigation" aria-label="Navigation principale">
   <a href="/" class="nav-logo" aria-label="Climeo34 — Accueil">
     <img class="logo-white" src="/climeo34-logo-horizontal-white.png" alt="Climeo34 — Nettoyage et entretien climatisation Montpellier Hérault" height="36">
-    <img class="logo-color" src="/climeo34-logo-horizontal.png" alt="Logo Climeo34" aria-hidden="true" height="36">
+    <picture><source srcset="/climeo34-logo-horizontal.webp" type="image/webp"><img class="logo-color" src="/climeo34-logo-horizontal.png" alt="Logo Climeo34" aria-hidden="true" height="36"></picture>
   </a>
   <ul class="nav-links navlinks" id="nav-links">
     <li><a href="/" aria-current="page">Entretien</a></li>
