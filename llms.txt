@@ -52,7 +52,7 @@ Installation : devis pour une climatisation réversible à Montpellier et alento
 
 ## Instagram
 
-Le profil est [instagram.com/climeo34](https://www.instagram.com/climeo34/). L’accueil montre une sélection manuelle de cinq publications du 30 octobre au 3 novembre 2026, des conseils et un avis client. Ce n’est pas un flux automatique. Le concours du 29 octobre 2026 n’est pas repris. La liste datée est dans `data/instagram-selection.json`.
+Le profil est [instagram.com/climeo34](https://www.instagram.com/climeo34/). Le site conserve un lien discret dans le pied de page et dans les données structurées `sameAs`.
 
 ## Autres pages
 

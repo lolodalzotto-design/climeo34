@@ -165,7 +165,7 @@ body.pages-v2 #nav .nav-links a[aria-current="page"] {
   }
 
   body.home-v2 #hero {
-    padding-top: 118px !important;
+    padding-top: 148px !important;
   }
 
   body.home-v2 #nav .nav-links.open {
@@ -174,7 +174,7 @@ body.pages-v2 #nav .nav-links a[aria-current="page"] {
 
   body.pages-v2 #hero,
   body.pages-v2 .hero {
-    padding-top: 126px !important;
+    padding-top: 148px !important;
   }
 
   body.pages-v2 #nav .nav-links.open,
