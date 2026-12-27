@@ -30,7 +30,7 @@ body.pages-v2 {
   --font-body: "Source Sans 3", "Open Sans", "DM Sans", sans-serif;
   font-family: "Source Sans 3", "Open Sans", sans-serif !important;
   font-size: 1.05rem;
-  line-height: 1.7;
+  line-height: 1.8;
   overflow-x: hidden;
 }
 
@@ -165,7 +165,7 @@ body.pages-v2 .skip:focus { top: 12px; }
 /* ---------- Hero clair villes (landing) ---------- */
 body.pages-v2.city-landing #hero {
   min-height: auto;
-  padding: 128px clamp(20px, 5vw, 72px) 64px;
+  padding: 148px clamp(20px, 5vw, 72px) 88px;
   background:
     radial-gradient(ellipse at 86% 18%, rgba(61, 174, 233, 0.14), transparent 38%),
     linear-gradient(180deg, #fff 0%, #F4F8FC 100%);
@@ -187,7 +187,7 @@ body.pages-v2.city-landing .hero-inner {
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
-  gap: 28px 56px;
+  gap: 40px 64px;
   align-items: center;
   width: 100%;
 }
@@ -268,7 +268,7 @@ body.pages-v2 .hero h1 {
   font-weight: 800;
   letter-spacing: -0.045em;
   color: var(--v2-navy);
-  line-height: 1.08;
+  line-height: 1.16;
 }
 
 body.pages-v2 .hero-title .accent,
@@ -315,7 +315,7 @@ body.pages-v2 .hero-price-extra {
   font-weight: 600;
 }
 
-body.pages-v2 .hero-actions { gap: 12px; margin-bottom: 18px; }
+body.pages-v2 .hero-actions { gap: 14px; margin-bottom: 28px; }
 
 body.pages-v2 .btn-primary,
 body.pages-v2 .hero-phone-main,
@@ -365,7 +365,7 @@ body.pages-v2 .kpi-label { color: var(--v2-muted); }
 
 /* ---------- Sections villes ---------- */
 body.pages-v2.city-landing section {
-  padding: 104px clamp(20px, 5vw, 72px);
+  padding: 120px clamp(20px, 5vw, 72px);
 }
 
 body.pages-v2.city-landing #avant-apres,
@@ -392,7 +392,7 @@ body.pages-v2 .s-title {
   font-weight: 800;
   letter-spacing: -0.045em;
   color: var(--v2-navy);
-  line-height: 1.08;
+  line-height: 1.16;
 }
 
 body.pages-v2 .s-sub { color: var(--v2-muted); font-weight: 400; }
@@ -404,7 +404,7 @@ body.pages-v2 .price-card {
   background: #fff;
   border: 1px solid var(--v2-line);
   border-radius: 18px;
-  box-shadow: 0 10px 28px rgba(0, 30, 90, 0.04);
+  box-shadow: none;
 }
 
 body.pages-v2 .prob-card { background: #fff; }
@@ -510,7 +510,7 @@ body.pages-v2:not(.city-landing) .article-hero {
     radial-gradient(ellipse at 88% 12%, rgba(61, 174, 233, 0.14), transparent 36%),
     linear-gradient(180deg, #fff 0%, #F4F8FC 100%);
   color: var(--v2-navy);
-  padding: 128px 0 56px;
+  padding: 148px 0 80px;
 }
 
 body.pages-v2:not(.city-landing) .hero:before { display: none; }
@@ -532,7 +532,7 @@ body.pages-v2 .chip {
 
 body.pages-v2 .wrap { width: min(1140px, calc(100% - 40px)); }
 
-body.pages-v2 main { padding: 56px 0 88px; background: #fff; }
+body.pages-v2 main { padding: 80px 0 112px; background: #fff; }
 
 body.pages-v2 .headrow h2,
 body.pages-v2 .section-title,
@@ -553,7 +553,7 @@ body.pages-v2 .card {
   background: #fff;
   border: 1px solid var(--v2-line);
   border-radius: 18px;
-  box-shadow: 0 10px 28px rgba(0, 30, 90, 0.045);
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -590,7 +590,7 @@ body.pages-v2 .navcta.button {
 body.pages-v2 .article-layout {
   display: grid;
   grid-template-columns: minmax(0, 720px) 280px;
-  gap: 56px;
+  gap: 72px;
   align-items: start;
 }
 
@@ -610,7 +610,7 @@ body.pages-v2 .article {
 
 body.pages-v2 .article .lead {
   font-size: 1.15rem;
-  line-height: 1.75;
+  line-height: 1.85;
   color: var(--v2-ink);
   border-left: 3px solid var(--v2-sky);
   padding-left: 18px;
@@ -643,8 +643,8 @@ body.pages-v2 .article-cta {
   background: var(--v2-band);
   border: 1px solid var(--v2-line);
   border-radius: 16px;
-  padding: 20px 22px;
-  margin: 28px 0;
+  padding: 28px 28px;
+  margin: 36px 0;
 }
 
 body.pages-v2 .note strong,
@@ -675,7 +675,7 @@ body.pages-v2 .article-cta-actions {
 
 body.pages-v2 .faq details {
   border-bottom: 1px solid var(--v2-line);
-  padding: 16px 0;
+  padding: 22px 0;
 }
 body.pages-v2 .faq summary {
   font-family: var(--font-head);
@@ -698,14 +698,14 @@ body.pages-v2.legal-page .article { max-width: 46rem; }
 body.pages-v2:not(.city-landing) footer {
   background: var(--v2-navy-deep);
   color: #fff;
-  padding: 48px 0;
+  padding: 72px 0;
 }
 body.pages-v2 .footerline p { color: rgba(255, 255, 255, 0.68); }
 body.pages-v2 .footer-logo img { height: 28px; }
 
 /* Hero éditorial ville : split + texte */
 body.pages-v2.city-article .hero.article-hero {
-  padding: 120px 0 48px;
+  padding: 140px 0 64px;
 }
 body.pages-v2.city-article .hero-inner {
   display: grid;
@@ -804,7 +804,7 @@ body.pages-v2 .reveal.visible {
   body.pages-v2.city-landing #hero,
   body.pages-v2.city-article .hero.article-hero,
   body.pages-v2:not(.city-landing) .hero {
-    padding: 126px 16px 28px !important;
+    padding: 148px 20px 48px !important;
   }
 
   body.pages-v2 .hero-split-unit {
@@ -823,7 +823,7 @@ body.pages-v2 .reveal.visible {
   body.pages-v2 .hero-title,
   body.pages-v2 .hero h1 {
     font-size: clamp(1.7rem, 7.4vw, 2.15rem) !important;
-    line-height: 1.12 !important;
+    line-height: 1.2 !important;
   }
 
   body.pages-v2 .hero-price-value { font-size: 2.05rem !important; }
@@ -849,7 +849,7 @@ body.pages-v2 .reveal.visible {
     padding-bottom: 96px;
   }
 
-  body.pages-v2.city-landing section { padding: 72px 20px; }
+  body.pages-v2.city-landing section { padding: 84px 20px; }
 
   body.pages-v2 .grid { grid-template-columns: 1fr; }
   body.pages-v2 .wrap { width: min(100% - 28px, 1140px); }
@@ -1014,7 +1014,7 @@ body.blog-article-proto .related-articles .card:hover img {
 body.blog-index .badge { display: none; }
 
 body.blog-index .feature-copy {
-  padding: 40px 40px 36px;
+  padding: 48px 48px 44px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1069,7 +1069,7 @@ body.blog-index .grid,
 body.blog-article-proto .related-articles .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 28px;
 }
 
 body.blog-index .card,
@@ -1083,7 +1083,7 @@ body.blog-article-proto .related-articles .card-body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 22px 22px 20px;
+  padding: 28px 28px 26px;
 }
 
 body.blog-index .card h3,
@@ -1128,12 +1128,12 @@ body.blog-article-proto .related-articles .card:hover .read-arrow {
 }
 
 body.blog-index .section-title {
-  margin: 56px 0 22px;
+  margin: 72px 0 28px;
 }
 
 /* ---------- Article prototype ---------- */
 body.blog-article-proto .article-hero {
-  padding: 120px 0 40px;
+  padding: 140px 0 56px;
 }
 
 body.blog-article-proto .article-hero .page-breadcrumb {
@@ -1156,19 +1156,19 @@ body.blog-article-proto .article-hero .blog-tag {
 body.blog-article-proto .article-hero h1 {
   max-width: 18em;
   font-size: clamp(2rem, 4.4vw, 3.15rem);
-  line-height: 1.12;
-  margin: 0 0 16px;
+  line-height: 1.2;
+  margin: 0 0 22px;
 }
 
 body.blog-article-proto .article-hero p {
   max-width: 42rem;
   font-size: 1.12rem;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 body.blog-article-proto .article-layout {
   grid-template-columns: minmax(0, 720px) 280px;
-  gap: 48px;
+  gap: 64px;
 }
 
 body.blog-article-proto .article {
@@ -1177,17 +1177,17 @@ body.blog-article-proto .article {
 
 body.blog-article-proto .article .lead {
   font-size: 1.14rem;
-  line-height: 1.75;
+  line-height: 1.85;
   color: #0B1C3F;
   border-left: 2px solid #3DAEE9;
-  padding-left: 16px;
-  margin: 0 0 28px;
+  padding-left: 20px;
+  margin: 0 0 36px;
 }
 
 body.blog-article-proto .article h2 {
   font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-  line-height: 1.28;
-  margin: 2.5rem 0 0.8rem;
+  line-height: 1.32;
+  margin: 3rem 0 1rem;
   scroll-margin-top: 108px;
 }
 
@@ -1202,7 +1202,7 @@ body.blog-article-proto .article p,
 body.blog-article-proto .article li {
   color: #243656;
   font-size: 1.05rem;
-  line-height: 1.75;
+  line-height: 1.85;
 }
 
 body.blog-article-proto .article figure {
@@ -1346,7 +1346,7 @@ body.blog-article-proto .side-nap {
 }
 
 body.blog-article-proto .related-articles {
-  margin-top: 64px;
+  margin-top: 80px;
   padding-top: 8px;
 }
 
@@ -1360,7 +1360,7 @@ body.blog-article-proto .related-articles h2 {
 
 @media (max-width: 980px) {
   body.blog-index .featured { grid-template-columns: 1fr; }
-  body.blog-index .feature-copy { padding: 26px 24px 24px; }
+  body.blog-index .feature-copy { padding: 32px 28px 28px; }
   body.blog-index .grid,
   body.blog-article-proto .related-articles .grid {
     grid-template-columns: 1fr 1fr;
@@ -1375,9 +1375,9 @@ body.blog-article-proto .related-articles h2 {
   body.blog-article-proto .related-articles .grid {
     grid-template-columns: 1fr;
   }
-  body.blog-index .feature-copy { padding: 22px 20px 20px; }
+  body.blog-index .feature-copy { padding: 28px 24px 24px; }
   body.blog-article-proto .article-hero h1 { max-width: none; }
-  body.blog-article-proto .related-articles { margin-top: 48px; }
+  body.blog-article-proto .related-articles { margin-top: 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

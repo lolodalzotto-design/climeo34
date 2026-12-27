@@ -28,7 +28,7 @@ body.home-v2 {
 body.home-v2 {
   font-family: var(--font-body);
   font-size: 1.05rem;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 /* Header clair, verre dépoli */
@@ -104,7 +104,7 @@ body.home-v2 #scroll-progress {
 /* Hero clair, éditorial */
 body.home-v2 #hero {
   min-height: auto;
-  padding: 128px clamp(20px, 5vw, 72px) 72px;
+  padding: 148px clamp(20px, 5vw, 72px) 96px;
   background:
     radial-gradient(ellipse at 88% 12%, rgba(61, 174, 233, 0.14), transparent 36%),
     linear-gradient(180deg, #fff 0%, #F4F8FC 100%);
@@ -130,7 +130,7 @@ body.home-v2 .hero-inner {
   margin: 0 auto;
   display: grid !important;
   grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-  gap: 28px 56px !important;
+  gap: 40px 64px !important;
   align-items: center;
 }
 
@@ -143,11 +143,11 @@ body.home-v2 .hero-title {
   font-family: var(--font-head) !important;
   font-weight: 700 !important;
   letter-spacing: -0.05em !important;
-  line-height: 1.04 !important;
+  line-height: 1.12 !important;
   font-size: clamp(2.6rem, 5vw, 4.6rem) !important;
   color: var(--v2-navy) !important;
   max-width: 11.5em;
-  margin-bottom: 22px !important;
+  margin-bottom: 28px !important;
 }
 
 body.home-v2 #hero .hero-title .accent {
@@ -158,9 +158,9 @@ body.home-v2 #hero .hero-title .accent {
 body.home-v2 #hero .hero-lead {
   color: var(--v2-muted) !important;
   font-size: 1.08rem !important;
-  line-height: 1.7 !important;
+  line-height: 1.8 !important;
   max-width: 36rem !important;
-  margin-bottom: 28px !important;
+  margin-bottom: 36px !important;
 }
 
 body.home-v2 #hero .hero-lead strong { color: var(--v2-navy); }
@@ -179,7 +179,7 @@ body.home-v2 #hero .hero-price-ttc {
 body.home-v2 #hero .hero-price-extra { color: var(--v2-muted); }
 body.home-v2 #hero .hero-price .price-note { color: var(--v2-navy); }
 
-body.home-v2 .hero-actions { margin-bottom: 18px !important; gap: 12px; }
+body.home-v2 .hero-actions { margin-bottom: 28px !important; gap: 14px; }
 
 body.home-v2 .btn-primary,
 body.home-v2 .btn-ghost,
@@ -399,7 +399,7 @@ body.home-v2 .city-marquee-list a:hover { text-decoration: underline; }
 
 /* Sections */
 body.home-v2 section {
-  padding: 112px clamp(20px, 5vw, 72px);
+  padding: 128px clamp(20px, 5vw, 72px);
 }
 
 body.home-v2 .s-tag {
@@ -417,7 +417,7 @@ body.home-v2 .s-title {
   font-weight: 700;
   letter-spacing: -0.045em;
   color: var(--v2-navy);
-  line-height: 1.08;
+  line-height: 1.16;
   font-size: clamp(2.1rem, 4vw, 3.4rem);
 }
 
@@ -434,8 +434,8 @@ body.home-v2 .steps {
   grid-template-columns: repeat(4, 1fr);
   gap: 0;
   max-width: 1240px;
-  margin: 48px auto 0;
-  border-top: 1px solid var(--v2-line);
+  margin: 64px auto 0;
+  border-top: 1px solid var(--v2-hair);
 }
 
 body.home-v2 .step-card {
@@ -444,7 +444,7 @@ body.home-v2 .step-card {
   border-right: 1px solid var(--v2-line) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 36px 28px 8px 0;
+  padding: 44px 32px 12px 0;
 }
 
 body.home-v2 .step-card:last-child { border-right: 0 !important; padding-right: 0; }
@@ -485,7 +485,7 @@ body.home-v2 .avis {
   border-radius: 18px !important;
   box-shadow: none !important;
   background: #fff;
-  padding: 28px;
+  padding: 36px;
 }
 
 body.home-v2 .avis:hover {
@@ -496,17 +496,6 @@ body.home-v2 .avis:hover {
 body.home-v2 .avis-text {
   color: var(--v2-ink);
   font-style: normal;
-}
-
-body.home-v2 #instagram {
-  background: #fff;
-  padding-top: 112px;
-}
-
-body.home-v2 .ig-card {
-  border: 1px solid var(--v2-line);
-  border-radius: 18px;
-  box-shadow: none;
 }
 
 body.home-v2 #avant-apres {
@@ -645,7 +634,7 @@ body.home-v2 .home-blog-body {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  padding: 22px 22px 0;
+  padding: 28px 28px 0;
 }
 
 body.home-v2 .home-blog-body h3 {
@@ -699,9 +688,9 @@ body.home-v2 .faq-item {
   margin: 0 !important;
 }
 
-body.home-v2 .faq-q { padding: 24px 0; }
+body.home-v2 .faq-q { padding: 32px 0; }
 
-body.home-v2 .faq-a p { padding: 0 0 22px; }
+body.home-v2 .faq-a p { padding: 0 0 28px; }
 
 body.home-v2 .faq-toggle {
   background: transparent;
@@ -715,7 +704,7 @@ body.home-v2 .faq-item.open .faq-a { max-height: 420px; }
 
 body.home-v2 #contact {
   background: linear-gradient(180deg, #000D33, #001E5A 70%, #00275F);
-  padding: 128px clamp(20px, 5vw, 72px);
+  padding: 136px clamp(20px, 5vw, 72px);
 }
 
 body.home-v2 #contact .s-tag { color: #9FDBF6 !important; }
@@ -724,7 +713,7 @@ body.home-v2 #contact .trust-item { color: rgba(255, 255, 255, 0.72); }
 
 body.home-v2 footer {
   background: #000D33;
-  padding: 72px clamp(20px, 5vw, 72px) 40px;
+  padding: 88px clamp(20px, 5vw, 72px) 48px;
 }
 
 body.home-v2 .footer-brand-logo {
@@ -761,13 +750,12 @@ body.home-v2 .fade-up.d3,
 body.home-v2 .v2-reveal.d3 { transition-delay: 0.26s !important; }
 
 body.home-v2 .btn-primary:hover,
-body.home-v2 .btn-call:hover,
-body.home-v2 .ig-profile-link:hover { transform: translateY(-1px); }
+body.home-v2 .btn-call:hover { transform: translateY(-1px); }
 
 @media (max-width: 980px) {
   body.home-v2 .hero-inner {
     grid-template-columns: 1fr !important;
-    gap: 36px !important;
+    gap: 40px !important;
   }
 
   body.home-v2 .hero-ba {
@@ -789,7 +777,7 @@ body.home-v2 .ig-profile-link:hover { transform: translateY(-1px); }
   body.home-v2 .aa-stat {
     border-right: 0 !important;
     border-bottom: 1px solid var(--v2-line);
-    padding: 28px 0;
+    padding: 36px 0;
   }
 
   body.home-v2 .aa-stat { border-bottom-color: rgba(255, 255, 255, 0.12); }
@@ -797,7 +785,7 @@ body.home-v2 .ig-profile-link:hover { transform: translateY(-1px); }
 
 @media (max-width: 900px) {
   body.home-v2 #hero {
-    padding: 108px 20px 48px !important;
+    padding: 128px 24px 64px !important;
   }
 
   body.home-v2 .hero-title {
@@ -805,16 +793,16 @@ body.home-v2 .ig-profile-link:hover { transform: translateY(-1px); }
     font-size: clamp(2.15rem, 9vw, 3rem) !important;
   }
 
-  body.home-v2 section { padding: 88px 20px; }
+  body.home-v2 section { padding: 88px 24px; }
 }
 
 @media (max-width: 768px) {
   body.home-v2 #hero {
-    padding: 78px 16px 28px !important;
+    padding: 148px 20px 56px !important;
   }
 
   body.home-v2 .hero-inner {
-    gap: 12px !important;
+    gap: 28px !important;
   }
 
   body.home-v2 .hero-ba {
@@ -824,8 +812,8 @@ body.home-v2 .ig-profile-link:hover { transform: translateY(-1px); }
   }
 
   body.home-v2 .hero-ba-hint {
-    margin-top: 8px;
-    font-size: 0.7rem;
+    margin-top: 14px;
+    font-size: 0.72rem;
   }
 
   body.home-v2 .hero-content {
@@ -836,13 +824,13 @@ body.home-v2 .ig-profile-link:hover { transform: translateY(-1px); }
   body.home-v2 .hero-title {
     order: 1;
     font-size: clamp(1.55rem, 7.2vw, 1.85rem) !important;
-    line-height: 1.08 !important;
-    margin: 4px 0 8px !important;
+    line-height: 1.18 !important;
+    margin: 8px 0 18px !important;
   }
 
   body.home-v2 #hero .hero-price {
     order: 2 !important;
-    margin: 0 0 8px !important;
+    margin: 0 0 18px !important;
   }
 
   body.home-v2 #hero .hero-price-value {
@@ -851,8 +839,8 @@ body.home-v2 .ig-profile-link:hover { transform: translateY(-1px); }
 
   body.home-v2 .hero-actions {
     order: 3;
-    margin-bottom: 8px !important;
-    gap: 8px;
+    margin-bottom: 20px !important;
+    gap: 12px;
   }
 
   body.home-v2 .hero-actions a {
@@ -861,9 +849,9 @@ body.home-v2 .ig-profile-link:hover { transform: translateY(-1px); }
 
   body.home-v2 #hero .hero-lead {
     order: 4;
-    font-size: 0.92rem !important;
-    line-height: 1.45 !important;
-    margin-bottom: 8px !important;
+    font-size: 0.98rem !important;
+    line-height: 1.7 !important;
+    margin-bottom: 16px !important;
   }
 
   body.home-v2 .hero-trust-line {
@@ -926,16 +914,16 @@ body.home-v2 #services { background: #F4F8FC; }
 body.home-v2 .home-service-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 28px;
   max-width: 1100px;
-  margin: 42px auto 0;
+  margin: 56px auto 0;
 }
 
 body.home-v2 .home-service-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 26px 24px 22px;
+  padding: 32px 28px 28px;
   background: #fff;
   border: 1px solid rgba(0, 30, 90, 0.08);
   border-radius: 18px;
@@ -1018,7 +1006,7 @@ body.home-v2 .home-service-card .card-foot {
   justify-content: space-between;
   gap: 12px;
   margin-top: auto;
-  padding: 16px 22px 20px;
+  padding: 20px 28px 24px;
 }
 
 body.home-v2 .home-service-card .card-foot {
@@ -1035,6 +1023,6 @@ body.home-v2 .home-blog-link {
 
 @media (max-width: 560px) {
   body.home-v2 .home-blog-card .card-foot {
-    padding: 14px 18px 18px;
+    padding: 18px 22px 22px;
   }
 }
