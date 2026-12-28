@@ -1,6 +1,6 @@
-/* Climeo34 — origine des leads pour les e-mails Web3Forms.
+/* Climeo34 — origine des leads pour les e-mails Web3Forms et les CTA.
  * First-touch en sessionStorage (pas de cookie, indépendant du consentement GA4).
- * N'envoie aucune donnée vers Analytics.
+ * N'envoie aucune donnée vers Analytics et n'envoie pas d'e-mail sur un clic tel:.
  */
 (function () {
   'use strict';
@@ -9,8 +9,12 @@
   window.__climeoLeadAttribution = true;
 
   var STORAGE_KEY = 'climeo34_lead_attribution';
+  var CTA_KEY = 'climeo34_cta_clique';
   var PARAM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  var WA_MARK_RE = /\s*\(Page\s*:\s*.+?\s*·\s*Source\s*:\s*.+?\)\s*$/;
+  var WA_DEFAULT_TEXT = 'Bonjour, je vous contacte depuis le site Climeo34.';
   var memoryStore = null;
+  var memoryCta = null;
 
   function trim(value) {
     return String(value == null ? '' : value).replace(/^\s+|\s+$/g, '');
@@ -116,7 +120,19 @@
       var key = PARAM_KEYS[i];
       if (trim(data[key])) fields[key] = data[key];
     }
+    var cta = readCta();
+    if (cta && trim(cta.label_complet)) fields.cta_clique = cta.label_complet;
     return fields;
+  }
+
+  function trackingFields() {
+    var data = captureFirstTouch();
+    return {
+      lead_canal: resolveCanal(data),
+      lead_page_entree: data.page_entree || currentEntryPage(),
+      lead_referrer: data.referrer || 'direct',
+      lead_page: currentFormPage()
+    };
   }
 
   function isWeb3FormsUrl(url) {
@@ -230,20 +246,156 @@
     });
   }
 
+  function safeText(el) {
+    if (!el) return '';
+    var text = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim();
+    return text.slice(0, 80);
+  }
+
+  function locationLabel(el) {
+    if (!el) return 'page';
+    if (el.closest('nav')) return 'navigation';
+    if (el.closest('footer')) return 'footer';
+    var cls = String(el.className || '').toLowerCase();
+    if (/fab|float|sticky|mob-cta|contact-dock/.test(cls) || el.closest('.climeo-contact-dock, #mobile-cta-bar')) return 'floating';
+    var hero = el.closest('[class*="hero"], header');
+    if (hero) return 'hero';
+    var section = el.closest('section');
+    if (section) {
+      if (section.id) return section.id.slice(0, 60);
+      var heading = section.querySelector('h2,h3');
+      if (heading) return safeText(heading).toLowerCase().replace(/[^a-z0-9à-ÿ]+/gi, '_').slice(0, 60);
+    }
+    return 'page';
+  }
+
+  function isWhatsAppHref(href) {
+    return /(?:wa\.me|api\.whatsapp\.com|whatsapp\.com\/send)/i.test(href || '');
+  }
+
+  function whatsappMention() {
+    var fields = attributionFields();
+    return '(Page : ' + currentFormPage() + ' · Source : ' + fields.canal + ')';
+  }
+
+  function decorateWhatsAppLink(anchor) {
+    if (!anchor || !anchor.getAttribute) return;
+    var href = anchor.getAttribute('href') || '';
+    if (!isWhatsAppHref(href)) return;
+    try {
+      var url = new URL(href, location.href);
+      var original = trim(url.searchParams.get('text') || '').replace(WA_MARK_RE, '');
+      if (!original) original = WA_DEFAULT_TEXT;
+      url.searchParams.set('text', original + ' ' + whatsappMention());
+      anchor.setAttribute('href', url.toString());
+    } catch (e) {}
+  }
+
+  function decorateAllWhatsApp(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var links = scope.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"]');
+    for (var i = 0; i < links.length; i++) decorateWhatsAppLink(links[i]);
+  }
+
+  function isFormCta(el) {
+    if (!el) return false;
+    if (el.closest && el.closest('form')) return false;
+    if (el.matches && el.matches('[type="submit"], .diag-submit-btn, .diag-opt, .ep-close, #ep-close-btn, #ep-no-btn')) return false;
+    var href = (el.getAttribute('href') || '').toLowerCase();
+    if (/^tel:|^mailto:/.test(href) || isWhatsAppHref(href)) return false;
+    if (el.id === 'calc-open' || el.id === 'diag-fab' || (el.closest && el.closest('#diag-fab, #calc-open'))) return true;
+    if (/#(hero-form-wrap|hero-capture-form|hero-form-contact|installation-quote-form|form-status)/.test(href)) return true;
+    var text = safeText(el).toLowerCase();
+    var cls = String(el.className || '').toLowerCase();
+    var id = String(el.id || '').toLowerCase();
+    if (!/devis|rappel|estimation|diagnostic|calculateur|quote|rendez-vous|\brdv\b/.test(text + ' ' + href + ' ' + cls + ' ' + id)) return false;
+    if (el.tagName === 'BUTTON') return true;
+    if (el.tagName === 'A' && (/btn|cta|book|call|quote|devis/.test(cls) || href.charAt(0) === '#')) return true;
+    return false;
+  }
+
+  function readCta() {
+    if (memoryCta) return memoryCta;
+    try {
+      var raw = sessionStorage.getItem(CTA_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        memoryCta = parsed;
+        return parsed;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function writeCta(data) {
+    memoryCta = data;
+    try {
+      sessionStorage.setItem(CTA_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function rememberCta(el) {
+    var label = safeText(el) || el.id || 'CTA';
+    var place = locationLabel(el);
+    var page = currentFormPage();
+    var complet = label + ' · ' + place + ' · ' + page;
+    writeCta({
+      label: label,
+      location: place,
+      page: page,
+      label_complet: complet
+    });
+  }
+
   function bindForms() {
     document.addEventListener('submit', function (event) {
       injectFormFields(event.target);
     }, true);
   }
 
+  function bindCtas() {
+    document.addEventListener('click', function (event) {
+      var el = event.target && event.target.closest && event.target.closest('a,button');
+      if (!el) return;
+      var href = el.getAttribute('href') || '';
+      if (el.tagName === 'A' && isWhatsAppHref(href)) decorateWhatsAppLink(el);
+      if (isFormCta(el)) rememberCta(el);
+    }, true);
+
+    decorateAllWhatsApp(document);
+    if ('MutationObserver' in window) {
+      new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          for (var i = 0; i < mutation.addedNodes.length; i++) {
+            var node = mutation.addedNodes[i];
+            if (!node || node.nodeType !== 1) continue;
+            if (node.matches && node.matches('a[href*="wa.me"], a[href*="whatsapp.com"]')) decorateWhatsAppLink(node);
+            else decorateAllWhatsApp(node);
+          }
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    }
+  }
+
   captureFirstTouch();
   wrapFetch();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindForms);
-  else bindForms();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      bindForms();
+      bindCtas();
+    });
+  } else {
+    bindForms();
+    bindCtas();
+  }
 
   window.climeoLeadAttribution = {
     capture: captureFirstTouch,
     fields: attributionFields,
-    canal: function () { return resolveCanal(captureFirstTouch()); }
+    tracking: trackingFields,
+    canal: function () { return resolveCanal(captureFirstTouch()); },
+    cta: readCta,
+    decorateWhatsApp: decorateWhatsAppLink
   };
 })();
