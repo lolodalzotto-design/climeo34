@@ -198,6 +198,12 @@ window.CLIMEO_PHONE_CONV = 'AW-18153085489/9P0vCNDQzcYdELG0iNBD';
       if (!type) return;
       var params = { cta_type: type, cta_location: locationLabel(el), cta_text: safeText(el) };
       track('cta_click', params);
+      if (type === 'phone' || type === 'whatsapp') {
+        var lead = window.climeoLeadAttribution && typeof window.climeoLeadAttribution.tracking === 'function'
+          ? window.climeoLeadAttribution.tracking()
+          : {};
+        params = Object.assign({}, params, lead, { cta_label: safeText(el) });
+      }
       if (type === 'phone') {
         track('phone_click', params);
         /* One conversion per click, even if this script is included twice. */
