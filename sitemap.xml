@@ -4,7 +4,7 @@
   <!-- Page principale -->
   <url>
     <loc>https://climeo34.fr/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -40,7 +40,7 @@
 
   <url>
     <loc>https://climeo34.fr/nettoyage-clim-mauguio/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,7 +56,7 @@
   <!-- Blog -->
   <url>
     <loc>https://climeo34.fr/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -98,7 +98,7 @@
 
   <url>
     <loc>https://climeo34.fr/blog/que-nettoyer-climatisation.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -119,14 +119,14 @@
 
   <url>
     <loc>https://climeo34.fr/blog/entretenir-sa-climatisation-soi-meme.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://climeo34.fr/blog/airbnb-climatisation-montpellier.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -136,9 +136,9 @@
   <url><loc>https://climeo34.fr/nettoyage-clim-montferrier-sur-lez/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://climeo34.fr/nettoyage-clim-saint-clement-de-riviere/</loc><lastmod>2026-10-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://climeo34.fr/nettoyage-clim-castelnau-le-lez/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://climeo34.fr/nettoyage-clim-saint-jean-de-vedas/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://climeo34.fr/nettoyage-clim-saint-jean-de-vedas/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://climeo34.fr/nettoyage-clim-le-cres/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://climeo34.fr/blog/entretien-climatisation-gainable.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://climeo34.fr/blog/entretien-climatisation-gainable.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://climeo34.fr/installation-climatisation-montpellier/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://climeo34.fr/installation-climatisation-mauguio/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
