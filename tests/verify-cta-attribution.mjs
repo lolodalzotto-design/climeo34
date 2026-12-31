@@ -81,6 +81,14 @@ async function arm(page, submissions) {
       submissions.push({ url, body: parseBody(req.postData() || '') });
       return route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' });
     }
+    if (/get\.geojs\.io|ipapi\.co/.test(url)) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        body: JSON.stringify({ city: 'Montpellier', region: 'Occitanie', country_code: 'FR', ip: '203.0.113.10' }),
+      });
+    }
     if (/script\.google\.com|google-analytics|googletagmanager|googleadservices|doubleclick|clarity\.ms|umami|wa\.me|whatsapp\.com/.test(url)) {
       return route.fulfill({ status: 204, body: '' });
     }

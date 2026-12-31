@@ -1,6 +1,8 @@
 /* Climeo34 — origine des leads pour les e-mails Web3Forms et les CTA.
  * First-touch en sessionStorage (pas de cookie, indépendant du consentement GA4).
  * N'envoie aucune donnée vers Analytics et n'envoie pas d'e-mail sur un clic tel:.
+ * À l'envoi d'un formulaire uniquement : localité approximative via GeoJS
+ * (repli ipapi.co). L'adresse IP n'est ni stockée ni transmise dans le champ.
  */
 (function () {
   'use strict';
@@ -10,11 +12,20 @@
 
   var STORAGE_KEY = 'climeo34_lead_attribution';
   var CTA_KEY = 'climeo34_cta_clique';
+  var LOCALITE_KEY = 'climeo34_localite_estimee';
+  var LOCALITE_UNKNOWN = 'inconnue';
+  var LOCALITE_TIMEOUT_MS = 1500;
+  var GEOJS_URL = 'https://get.geojs.io/v1/ip/geo.json';
+  var IPAPI_URL = 'https://ipapi.co/json/';
   var PARAM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  var FIELD_ORDER = ['canal', 'localite_estimee', 'page_formulaire', 'page_entree', 'referrer'].concat(PARAM_KEYS).concat(['cta_clique']);
   var WA_MARK_RE = /\s*\(Page\s*:\s*.+?\s*·\s*Source\s*:\s*.+?\)\s*$/;
   var WA_DEFAULT_TEXT = 'Bonjour, je vous contacte depuis le site Climeo34.';
   var memoryStore = null;
   var memoryCta = null;
+  var memoryLocalite = null;
+  var localitePromise = null;
+  var nativeFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
 
   function trim(value) {
     return String(value == null ? '' : value).replace(/^\s+|\s+$/g, '');
@@ -108,6 +119,115 @@
     return 'Direct';
   }
 
+  function readLocalite() {
+    if (memoryLocalite) return memoryLocalite;
+    try {
+      var raw = trim(sessionStorage.getItem(LOCALITE_KEY));
+      if (raw) {
+        memoryLocalite = raw;
+        return raw;
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function writeLocalite(value) {
+    var safe = trim(value) || LOCALITE_UNKNOWN;
+    memoryLocalite = safe;
+    try {
+      sessionStorage.setItem(LOCALITE_KEY, safe);
+    } catch (e) {}
+    return safe;
+  }
+
+  function formatLocalite(city, region, countryCode) {
+    var ville = trim(city);
+    var zone = trim(region);
+    var pays = trim(countryCode).toUpperCase();
+    if (!ville) return '';
+    var parts = [];
+    if (zone && zone.toLowerCase() !== ville.toLowerCase()) parts.push(zone);
+    if (pays) parts.push(pays);
+    return parts.length ? ville + ' (' + parts.join(', ') + ')' : ville;
+  }
+
+  function parseGeoPayload(data) {
+    if (!data || typeof data !== 'object' || data.error) return '';
+    return formatLocalite(
+      data.city,
+      data.region,
+      data.country_code || data.country_code2 || ''
+    );
+  }
+
+  function remainingMs(deadline) {
+    return Math.max(0, deadline - Date.now());
+  }
+
+  function fetchGeoJson(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      if (!nativeFetch || timeoutMs < 50) {
+        reject(new Error('geo-unavailable'));
+        return;
+      }
+      var settled = false;
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        if (controller) {
+          try { controller.abort(); } catch (e) {}
+        }
+        reject(new Error('geo-timeout'));
+      }, timeoutMs);
+
+      var opts = { method: 'GET', credentials: 'omit', cache: 'no-store' };
+      if (controller) opts.signal = controller.signal;
+
+      nativeFetch(url, opts).then(function (response) {
+        if (!response || !response.ok) throw new Error('geo-http');
+        return response.json();
+      }).then(function (data) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(data);
+      }).catch(function (err) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(err);
+      });
+    });
+  }
+
+  function lookupLocalite() {
+    var cached = readLocalite();
+    if (cached) return Promise.resolve(cached);
+    if (localitePromise) return localitePromise;
+
+    var deadline = Date.now() + LOCALITE_TIMEOUT_MS;
+    localitePromise = fetchGeoJson(GEOJS_URL, remainingMs(deadline)).then(function (data) {
+      var formatted = parseGeoPayload(data);
+      if (formatted) return formatted;
+      throw new Error('geo-empty');
+    }).catch(function () {
+      return fetchGeoJson(IPAPI_URL, remainingMs(deadline)).then(function (data) {
+        var formatted = parseGeoPayload(data);
+        if (formatted) return formatted;
+        throw new Error('geo-empty');
+      });
+    }).then(function (value) {
+      localitePromise = null;
+      return writeLocalite(value);
+    }).catch(function () {
+      localitePromise = null;
+      return writeLocalite(LOCALITE_UNKNOWN);
+    });
+
+    return localitePromise;
+  }
+
   function attributionFields() {
     var data = captureFirstTouch();
     var fields = {
@@ -125,6 +245,12 @@
     return fields;
   }
 
+  function fieldsWithLocalite(localite) {
+    var fields = attributionFields();
+    fields.localite_estimee = trim(localite) || readLocalite() || LOCALITE_UNKNOWN;
+    return fields;
+  }
+
   function trackingFields() {
     var data = captureFirstTouch();
     return {
@@ -139,6 +265,19 @@
     return String(url || '').indexOf('api.web3forms.com/submit') !== -1;
   }
 
+  function isManagedField(name) {
+    return FIELD_ORDER.indexOf(name) !== -1;
+  }
+
+  function orderedManagedFields(fields) {
+    var ordered = [];
+    for (var i = 0; i < FIELD_ORDER.length; i++) {
+      var key = FIELD_ORDER[i];
+      if (fields[key] != null && fields[key] !== '') ordered.push([key, fields[key]]);
+    }
+    return ordered;
+  }
+
   function assignMissing(target, fields) {
     Object.keys(fields).forEach(function (key) {
       if (target[key] == null || target[key] === '') target[key] = fields[key];
@@ -148,17 +287,32 @@
 
   function injectFormData(body, fields) {
     var next = new FormData();
-    body.forEach(function (value, key) { next.append(key, value); });
-    Object.keys(fields).forEach(function (key) {
-      if (!next.has(key) || trim(next.get(key)) === '') next.set(key, fields[key]);
+    body.forEach(function (value, key) {
+      if (!isManagedField(key)) next.append(key, value);
+    });
+    orderedManagedFields(fields).forEach(function (pair) {
+      next.append(pair[0], pair[1]);
+    });
+    body.forEach(function (value, key) {
+      if (isManagedField(key) && (fields[key] == null || fields[key] === '') && trim(value) !== '') {
+        next.append(key, value);
+      }
     });
     return next;
   }
 
   function injectUrlSearchParams(body, fields) {
-    var next = new URLSearchParams(body.toString());
-    Object.keys(fields).forEach(function (key) {
-      if (!trim(next.get(key))) next.set(key, fields[key]);
+    var next = new URLSearchParams();
+    body.forEach(function (value, key) {
+      if (!isManagedField(key)) next.append(key, value);
+    });
+    orderedManagedFields(fields).forEach(function (pair) {
+      next.append(pair[0], pair[1]);
+    });
+    body.forEach(function (value, key) {
+      if (isManagedField(key) && (fields[key] == null || fields[key] === '') && trim(value) !== '') {
+        next.append(key, value);
+      }
     });
     return next;
   }
@@ -167,8 +321,20 @@
     try {
       var parsed = JSON.parse(body);
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return body;
-      assignMissing(parsed, fields);
-      return JSON.stringify(parsed);
+      var next = {};
+      Object.keys(parsed).forEach(function (key) {
+        if (!isManagedField(key)) next[key] = parsed[key];
+      });
+      orderedManagedFields(fields).forEach(function (pair) {
+        next[pair[0]] = pair[1];
+      });
+      Object.keys(parsed).forEach(function (key) {
+        if (isManagedField(key) && (next[key] == null || next[key] === '') && parsed[key] != null && parsed[key] !== '') {
+          next[key] = parsed[key];
+        }
+      });
+      assignMissing(next, fields);
+      return JSON.stringify(next);
     } catch (e) {
       return body;
     }
@@ -192,6 +358,25 @@
     return '';
   }
 
+  function sendInjected(originalFetch, context, input, init, fields) {
+    var nextInit = init ? Object.assign({}, init) : {};
+
+    if (nextInit.body != null) {
+      nextInit.body = injectBody(nextInit.body, fields);
+      return originalFetch.call(context, input, nextInit);
+    }
+
+    if (typeof Request !== 'undefined' && input instanceof Request) {
+      return input.clone().text().then(function (text) {
+        var injected = injectBody(text, fields);
+        var rebuilt = new Request(input, { body: injected });
+        return originalFetch.call(window, rebuilt, init);
+      });
+    }
+
+    return originalFetch.call(context, input, init);
+  }
+
   function wrapFetch() {
     if (typeof window.fetch !== 'function' || window.fetch.__climeoLeadWrapped) return;
     var originalFetch = window.fetch;
@@ -199,23 +384,12 @@
       var url = requestUrl(input);
       if (!isWeb3FormsUrl(url)) return originalFetch.apply(window, arguments);
 
-      var fields = attributionFields();
-      var nextInit = init ? Object.assign({}, init) : {};
-
-      if (nextInit.body != null) {
-        nextInit.body = injectBody(nextInit.body, fields);
-        return originalFetch.call(this, input, nextInit);
-      }
-
-      if (typeof Request !== 'undefined' && input instanceof Request) {
-        return input.clone().text().then(function (text) {
-          var injected = injectBody(text, fields);
-          var rebuilt = new Request(input, { body: injected });
-          return originalFetch.call(window, rebuilt, init);
-        });
-      }
-
-      return originalFetch.apply(window, arguments);
+      var context = this;
+      return lookupLocalite().then(function (localite) {
+        return sendInjected(originalFetch, context, input, init, fieldsWithLocalite(localite));
+      }, function () {
+        return sendInjected(originalFetch, context, input, init, fieldsWithLocalite(LOCALITE_UNKNOWN));
+      });
     };
     wrappedFetch.__climeoLeadWrapped = true;
     window.fetch = wrappedFetch;
@@ -238,12 +412,26 @@
     input.value = value;
   }
 
-  function injectFormFields(form) {
+  function injectFormFields(form, localite) {
     if (!isWeb3Form(form)) return;
-    var fields = attributionFields();
+    var fields = fieldsWithLocalite(localite);
     Object.keys(fields).forEach(function (key) {
       upsertHidden(form, key, fields[key]);
     });
+  }
+
+  function resumeSubmit(form) {
+    try {
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+        return;
+      }
+    } catch (e) {}
+    try {
+      form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    } catch (e2) {
+      try { form.submit(); } catch (e3) {}
+    }
   }
 
   function safeText(el) {
@@ -350,7 +538,25 @@
 
   function bindForms() {
     document.addEventListener('submit', function (event) {
-      injectFormFields(event.target);
+      var form = event.target;
+      if (!isWeb3Form(form)) return;
+      if (form.getAttribute('data-climeo-localite-ready') === '1') {
+        form.removeAttribute('data-climeo-localite-ready');
+        injectFormFields(form);
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+      lookupLocalite().then(function (localite) {
+        injectFormFields(form, localite);
+        form.setAttribute('data-climeo-localite-ready', '1');
+        resumeSubmit(form);
+      }, function () {
+        injectFormFields(form, LOCALITE_UNKNOWN);
+        form.setAttribute('data-climeo-localite-ready', '1');
+        resumeSubmit(form);
+      });
     }, true);
   }
 

@@ -75,13 +75,46 @@ function parseBody(post) {
   }
 }
 
-async function arm(page, submissions) {
+const GEO_SUCCESS = {
+  city: 'Montpellier',
+  region: 'Occitanie',
+  country_code: 'FR',
+  ip: '203.0.113.10',
+};
+
+async function arm(page, submissions, options = {}) {
+  const geoMode = options.geoMode || 'success';
+  const geoHits = options.geoHits || [];
   await page.route('**/*', async (route) => {
     const req = route.request();
     const url = req.url();
     if (/web3forms\.com/.test(url)) {
       submissions.push({ url, body: parseBody(req.postData() || ''), raw: req.postData() || '' });
       return route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' });
+    }
+    if (/get\.geojs\.io|ipapi\.co/.test(url)) {
+      geoHits.push(url);
+      if (geoMode === 'fail') {
+        return route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":true}' });
+      }
+      if (geoMode === 'timeout') {
+        await new Promise((resolve) => setTimeout(resolve, 4000));
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          headers: { 'Access-Control-Allow-Origin': '*' },
+          body: JSON.stringify(GEO_SUCCESS),
+        });
+      }
+      if (geoMode === 'fallback' && /geojs\.io/.test(url)) {
+        return route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":true}' });
+      }
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        body: JSON.stringify(GEO_SUCCESS),
+      });
     }
     if (/script\.google\.com|google-analytics|googletagmanager|googleadservices|doubleclick|clarity\.ms|umami/.test(url)) {
       return route.fulfill({ status: 204, body: '' });
@@ -108,6 +141,19 @@ function commonChecks(failures, body, expected) {
     if (expected[key]) assert(failures, body[key] === expected[key], key + ' ' + body[key]);
     else assert(failures, body[key] == null || body[key] === '', key + ' ne doit pas être envoyé (' + body[key] + ')');
   }
+  const expectedLocalite = expected.localite_estimee || 'Montpellier (Occitanie, FR)';
+  assert(failures, body.localite_estimee === expectedLocalite, 'localite_estimee ' + body.localite_estimee + ' != ' + expectedLocalite);
+  assert(failures, body.ip == null && body.adresse_ip == null, 'adresse IP envoyée: ' + JSON.stringify(body));
+  assert(failures, !JSON.stringify(body).includes('203.0.113.10'), 'IP brute présente dans le corps');
+}
+
+function assertFieldOrder(failures, raw, body) {
+  const source = raw || JSON.stringify(body || {});
+  const canalAt = source.indexOf('canal');
+  const localiteAt = source.indexOf('localite_estimee');
+  const pageAt = source.indexOf('page_formulaire');
+  assert(failures, canalAt !== -1 && localiteAt !== -1 && canalAt < localiteAt, 'localite_estimee doit suivre canal');
+  if (pageAt !== -1) assert(failures, localiteAt < pageAt, 'localite_estimee doit précéder page_formulaire');
 }
 
 async function submitHero(page) {
@@ -128,7 +174,14 @@ async function submitExit(page) {
   await page.locator('#exit-popup-form input[name="telephone"]').fill('0603257679');
   await page.locator('#exit-popup-form input[name="ville"]').fill('Montpellier');
   await page.locator('#exit-popup-form button[type="submit"]').click();
-  await page.locator('#exit-popup-success').waitFor({ state: 'visible', timeout: 5000 });
+  await page.locator('#exit-popup-success').waitFor({ state: 'visible', timeout: 8000 });
+}
+
+async function waitForSubmission(page, submissions, count = 1) {
+  const started = Date.now();
+  while (submissions.length < count && Date.now() - started < 8000) {
+    await page.waitForTimeout(50);
+  }
 }
 
 async function submitDiag(page) {
@@ -163,14 +216,15 @@ const browser = await chromium.launch({
 const report = [];
 let failed = false;
 
-async function runCase(name, fn) {
+async function runCase(name, fn, options = {}) {
   const failures = [];
   const submissions = [];
+  const geoHits = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
-  await arm(page, submissions);
+  await arm(page, submissions, { geoMode: options.geoMode, geoHits });
   try {
-    await fn(page, submissions, failures);
+    await fn(page, submissions, failures, geoHits);
   } catch (err) {
     failures.push('threw ' + err.message);
   }
@@ -204,6 +258,7 @@ try {
   await runCase('exit-popup google ads gclid', async (page, submissions, failures) => {
     await page.goto(base + '/?gclid=TESTGCLID&utm_medium=cpc&utm_source=google', { waitUntil: 'domcontentloaded' });
     await submitExit(page);
+    await waitForSubmission(page, submissions);
     const body = submissions[0] && submissions[0].body;
     assert(failures, body && body.source === 'exit-popup', 'source exit-popup écrasé');
     commonChecks(failures, body || {}, {
@@ -254,6 +309,7 @@ try {
   await runCase('exit-popup direct visit', async (page, submissions, failures) => {
     await page.goto(base + '/depannage-climatisation-montpellier/', { waitUntil: 'domcontentloaded' });
     await submitExit(page);
+    await waitForSubmission(page, submissions);
     const body = submissions[0] && submissions[0].body;
     assert(failures, body && body.source === 'exit-popup', 'source exit-popup');
     commonChecks(failures, body || {}, {
@@ -293,6 +349,9 @@ try {
     assert(failures, body && body.referrer === 'bing.com', 'referrer diag');
     assert(failures, body && body.utm_source === 'bing', 'utm_source diag');
     assert(failures, body && !body.gclid && !body.fbclid, 'champs pub vides diag');
+    assert(failures, body && body.localite_estimee === 'Montpellier (Occitanie, FR)', 'localite_estimee diag: ' + (body && body.localite_estimee));
+    assert(failures, body && !JSON.stringify(body).includes('203.0.113.10'), 'IP brute diag');
+    assertFieldOrder(failures, submissions[0] && submissions[0].raw, body);
   });
 
   await runCase('first-touch is not overwritten by later utm', async (page, submissions, failures) => {
@@ -304,6 +363,92 @@ try {
     assert(failures, body && !body.gclid, 'gclid ultérieur ne doit pas écraser le first-touch');
     assert(failures, body && body.canal === 'Google Business Profile (gbp)', 'canal first-touch');
   });
+
+  await runCase('lookup happens only at submit and is cached for the session', async (page, submissions, failures, geoHits) => {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
+    assert(failures, geoHits.length === 0, 'géolocalisation déclenchée au chargement: ' + geoHits.join(','));
+    const cachedBefore = await page.evaluate(() => sessionStorage.getItem('climeo34_localite_estimee'));
+    assert(failures, !cachedBefore, 'cache localité présent avant envoi');
+    await submitHero(page);
+    const first = submissions[0];
+    commonChecks(failures, (first && first.body) || {}, {
+      canal: 'Direct',
+      page_formulaire: '/',
+      page_entree: '/',
+      referrer: 'direct',
+    });
+    assertFieldOrder(failures, first && first.raw, first && first.body);
+    const cached = await page.evaluate(() => sessionStorage.getItem('climeo34_localite_estimee'));
+    assert(failures, cached === 'Montpellier (Occitanie, FR)', 'cache session localité: ' + cached);
+    const hitsAfterFirst = geoHits.length;
+    assert(failures, hitsAfterFirst >= 1, 'aucun appel GeoJS à l’envoi');
+    await page.evaluate(async () => {
+      const fd = new FormData();
+      fd.append('nom', 'Test');
+      fd.append('telephone', '0603257679');
+      await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+    });
+    assert(failures, submissions.length === 2, 'deuxième envoi manquant');
+    assert(failures, submissions[1].body.localite_estimee === 'Montpellier (Occitanie, FR)', 'cache session non réutilisé');
+    assert(failures, geoHits.length === hitsAfterFirst, 'nouvel appel géolocalisation malgré le cache');
+  });
+
+  await runCase('geo failure still submits with inconnue', async (page, submissions, failures, geoHits) => {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await submitHero(page);
+    const body = submissions[0] && submissions[0].body;
+    assert(failures, submissions.length === 1, 'échec géoloc a bloqué l’envoi');
+    commonChecks(failures, body || {}, {
+      canal: 'Direct',
+      page_formulaire: '/',
+      page_entree: '/',
+      referrer: 'direct',
+      localite_estimee: 'inconnue',
+    });
+    assert(failures, geoHits.length >= 1, 'échec: aucun appel géoloc');
+  }, { geoMode: 'fail' });
+
+  await runCase('geo timeout still submits with inconnue', async (page, submissions, failures) => {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    const started = Date.now();
+    await submitHero(page);
+    const elapsed = Date.now() - started;
+    const body = submissions[0] && submissions[0].body;
+    assert(failures, submissions.length === 1, 'timeout géoloc a bloqué l’envoi');
+    commonChecks(failures, body || {}, {
+      canal: 'Direct',
+      page_formulaire: '/',
+      page_entree: '/',
+      referrer: 'direct',
+      localite_estimee: 'inconnue',
+    });
+    assert(failures, elapsed < 7000, 'timeout trop long: ' + elapsed + 'ms');
+  }, { geoMode: 'timeout' });
+
+  await runCase('exit-popup timeout still sends localite_estimee', async (page, submissions, failures) => {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await submitExit(page);
+    await waitForSubmission(page, submissions);
+    const body = submissions[0] && submissions[0].body;
+    assert(failures, body && body.source === 'exit-popup', 'source exit-popup');
+    assert(failures, body && body.localite_estimee === 'inconnue', 'exit timeout localite: ' + (body && body.localite_estimee));
+    assertFieldOrder(failures, submissions[0] && submissions[0].raw, body);
+  }, { geoMode: 'timeout' });
+
+  await runCase('geojs fallback to ipapi', async (page, submissions, failures, geoHits) => {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await submitHero(page);
+    const body = submissions[0] && submissions[0].body;
+    commonChecks(failures, body || {}, {
+      canal: 'Direct',
+      page_formulaire: '/',
+      page_entree: '/',
+      referrer: 'direct',
+    });
+    assert(failures, geoHits.some((url) => /geojs\.io/.test(url)), 'GeoJS non interrogé');
+    assert(failures, geoHits.some((url) => /ipapi\.co/.test(url)), 'repli ipapi.co non interrogé');
+  }, { geoMode: 'fallback' });
 } finally {
   await browser.close();
   server.close();
