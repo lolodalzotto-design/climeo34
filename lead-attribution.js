@@ -1,8 +1,10 @@
 /* Climeo34 — origine des leads pour les e-mails Web3Forms et les CTA.
  * First-touch en sessionStorage (pas de cookie, indépendant du consentement GA4).
- * N'envoie aucune donnée vers Analytics et n'envoie pas d'e-mail sur un clic tel:.
- * À l'envoi d'un formulaire uniquement : localité approximative via GeoJS
- * (repli ipapi.co). L'adresse IP n'est ni stockée ni transmise dans le champ.
+ * N'envoie aucune donnée vers Analytics.
+ * À l'envoi d'un formulaire, ou au clic tel:/WhatsApp : localité approximative
+ * via GeoJS (repli ipapi.co). L'adresse IP n'est ni stockée ni transmise.
+ * Les clics d'appel et WhatsApp envoient une notification Web3Forms en
+ * arrière-plan, sans bloquer la navigation.
  */
 (function () {
   'use strict';
@@ -15,8 +17,13 @@
   var LOCALITE_KEY = 'climeo34_localite_estimee';
   var LOCALITE_UNKNOWN = 'inconnue';
   var LOCALITE_TIMEOUT_MS = 1500;
+  var CLICK_LOCALITE_WAIT_MS = 1000;
   var GEOJS_URL = 'https://get.geojs.io/v1/ip/geo.json';
   var IPAPI_URL = 'https://ipapi.co/json/';
+  var WEB3_URL = 'https://api.web3forms.com/submit';
+  var WEB3_KEY = '618df005-2b3e-4ec4-a780-db2b01f6923a';
+  var CLICK_STORE_PREFIX = 'climeo34_click_notify_';
+  var FROM_NAME = 'Climeo34';
   var PARAM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
   var FIELD_ORDER = ['canal', 'localite_estimee', 'page_formulaire', 'page_entree', 'referrer'].concat(PARAM_KEYS).concat(['cta_clique']);
   var WA_MARK_RE = /\s*\(Page\s*:\s*.+?\s*·\s*Source\s*:\s*.+?\)\s*$/;
@@ -251,6 +258,75 @@
     return fields;
   }
 
+  function readBodyValue(body, key) {
+    if (!body) return '';
+    try {
+      if (typeof FormData !== 'undefined' && body instanceof FormData) return trim(body.get(key));
+      if (typeof URLSearchParams !== 'undefined' && body instanceof URLSearchParams) return trim(body.get(key));
+      if (typeof body === 'string') {
+        var trimmed = body.replace(/^\s+/, '');
+        if (trimmed.charAt(0) === '{') {
+          var parsed = JSON.parse(body);
+          return parsed && typeof parsed === 'object' ? trim(parsed[key]) : '';
+        }
+        return trim(new URLSearchParams(body).get(key));
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function formSubjectFromBody(body) {
+    var source = readBodyValue(body, 'source').toLowerCase();
+    var subject = readBodyValue(body, 'subject');
+    var message = readBodyValue(body, 'message');
+    var fromName = readBodyValue(body, 'from_name');
+    var pageField = readBodyValue(body, 'page');
+    var path = currentFormPage();
+    if (source === 'exit-popup') return 'Climeo34 / Formulaire / Popup sortie';
+    if (/estimation|diagnostic/i.test(subject + ' ' + fromName) || /ESTIMATION RAPIDE/i.test(message)) {
+      return 'Climeo34 / Formulaire / Diagnostic';
+    }
+    if (/installation/i.test(pageField + ' ' + path + ' ' + subject)) return 'Climeo34 / Formulaire / Installation';
+    if (/depannage/i.test(path + ' ' + pageField + ' ' + subject)) return 'Climeo34 / Formulaire / Rappel';
+    return 'Climeo34 / Formulaire / Devis';
+  }
+
+  function applyStandardIdentity(body) {
+    if (!body) return body;
+    var subject = formSubjectFromBody(body);
+    if (typeof FormData !== 'undefined' && body instanceof FormData) {
+      body.set('subject', subject);
+      body.set('from_name', FROM_NAME);
+      return body;
+    }
+    if (typeof URLSearchParams !== 'undefined' && body instanceof URLSearchParams) {
+      body.set('subject', subject);
+      body.set('from_name', FROM_NAME);
+      return body;
+    }
+    if (typeof body === 'string') {
+      var trimmed = body.replace(/^\s+/, '');
+      if (trimmed.charAt(0) === '{') {
+        try {
+          var parsed = JSON.parse(body);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            parsed.subject = subject;
+            parsed.from_name = FROM_NAME;
+            return JSON.stringify(parsed);
+          }
+        } catch (e) {}
+        return body;
+      }
+      if (body.indexOf('=') !== -1) {
+        var params = new URLSearchParams(body);
+        params.set('subject', subject);
+        params.set('from_name', FROM_NAME);
+        return params.toString();
+      }
+    }
+    return body;
+  }
+
   function trackingFields() {
     var data = captureFirstTouch();
     return {
@@ -362,13 +438,13 @@
     var nextInit = init ? Object.assign({}, init) : {};
 
     if (nextInit.body != null) {
-      nextInit.body = injectBody(nextInit.body, fields);
+      nextInit.body = applyStandardIdentity(injectBody(nextInit.body, fields));
       return originalFetch.call(context, input, nextInit);
     }
 
     if (typeof Request !== 'undefined' && input instanceof Request) {
       return input.clone().text().then(function (text) {
-        var injected = injectBody(text, fields);
+        var injected = applyStandardIdentity(injectBody(text, fields));
         var rebuilt = new Request(input, { body: injected });
         return originalFetch.call(window, rebuilt, init);
       });
@@ -417,6 +493,127 @@
     var fields = fieldsWithLocalite(localite);
     Object.keys(fields).forEach(function (key) {
       upsertHidden(form, key, fields[key]);
+    });
+    upsertHidden(form, 'subject', formSubjectFromBody(new FormData(form)));
+    upsertHidden(form, 'from_name', FROM_NAME);
+  }
+
+  function parisNow() {
+    try {
+      return new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(new Date());
+    } catch (e) {
+      return new Date().toISOString();
+    }
+  }
+
+  function isObviousBot() {
+    try {
+      return navigator.webdriver === true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function clickAlreadySent(kind) {
+    try {
+      return sessionStorage.getItem(CLICK_STORE_PREFIX + kind) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markClickSent(kind) {
+    try {
+      sessionStorage.setItem(CLICK_STORE_PREFIX + kind, '1');
+    } catch (e) {}
+  }
+
+  function postClickNotification(payload) {
+    var body = new URLSearchParams();
+    Object.keys(payload).forEach(function (key) {
+      if (payload[key] != null && payload[key] !== '') body.set(key, payload[key]);
+    });
+    var sent = false;
+    if (typeof navigator.sendBeacon === 'function') {
+      try {
+        sent = navigator.sendBeacon(WEB3_URL, body);
+      } catch (e) {
+        sent = false;
+      }
+    }
+    if (!sent && nativeFetch) {
+      try {
+        nativeFetch(WEB3_URL, {
+          method: 'POST',
+          body: body,
+          keepalive: true,
+          headers: { Accept: 'application/json' }
+        }).catch(function () {});
+      } catch (e2) {}
+    }
+  }
+
+  function clickPayload(kind, el, localite) {
+    var data = captureFirstTouch();
+    var label = safeText(el) || (el && el.id) || (kind === 'phone' ? 'tel' : 'whatsapp');
+    var payload = {
+      access_key: WEB3_KEY,
+      subject: kind === 'phone' ? 'Climeo34 / Appel téléphonique' : 'Climeo34 / WhatsApp',
+      from_name: FROM_NAME,
+      type: kind === 'phone' ? 'Appel téléphonique' : 'WhatsApp',
+      canal: resolveCanal(data),
+      page: currentFormPage(),
+      page_entree: data.page_entree || currentEntryPage(),
+      referrer: data.referrer || 'direct',
+      cta_label: label,
+      cta_clique: label,
+      heure: parisNow(),
+      localite_estimee: trim(localite) || LOCALITE_UNKNOWN
+    };
+    for (var i = 0; i < PARAM_KEYS.length; i++) {
+      var key = PARAM_KEYS[i];
+      if (trim(data[key])) payload[key] = data[key];
+    }
+    return payload;
+  }
+
+  function notifyContactClick(kind, el) {
+    if (isObviousBot()) return;
+    if (clickAlreadySent(kind)) return;
+    markClickSent(kind);
+
+    var cached = readLocalite();
+    if (cached) {
+      postClickNotification(clickPayload(kind, el, cached));
+      return;
+    }
+
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return;
+      done = true;
+      postClickNotification(clickPayload(kind, el, readLocalite() || LOCALITE_UNKNOWN));
+    }, CLICK_LOCALITE_WAIT_MS);
+
+    lookupLocalite().then(function (localite) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      postClickNotification(clickPayload(kind, el, localite));
+    }, function () {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      postClickNotification(clickPayload(kind, el, LOCALITE_UNKNOWN));
     });
   }
 
@@ -567,6 +764,8 @@
       var href = el.getAttribute('href') || '';
       if (el.tagName === 'A' && isWhatsAppHref(href)) decorateWhatsAppLink(el);
       if (isFormCta(el)) rememberCta(el);
+      if (el.tagName === 'A' && /^tel:/i.test(href)) notifyContactClick('phone', el);
+      else if (el.tagName === 'A' && isWhatsAppHref(href)) notifyContactClick('whatsapp', el);
     }, true);
 
     decorateAllWhatsApp(document);

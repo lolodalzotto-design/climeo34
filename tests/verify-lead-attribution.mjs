@@ -251,6 +251,8 @@ try {
       utm_medium: 'organic',
       utm_campaign: 'gbp',
     });
+    assert(failures, body && body.subject === 'Climeo34 / Formulaire / Devis', 'sujet devis: ' + (body && body.subject));
+    assert(failures, body && body.from_name === 'Climeo34', 'from_name devis');
     const stored = await page.evaluate(() => sessionStorage.getItem('climeo34_lead_attribution'));
     assert(failures, stored && stored.includes('utm_campaign'), 'sessionStorage first-touch missing');
   });
@@ -261,6 +263,8 @@ try {
     await waitForSubmission(page, submissions);
     const body = submissions[0] && submissions[0].body;
     assert(failures, body && body.source === 'exit-popup', 'source exit-popup écrasé');
+    assert(failures, body && body.subject === 'Climeo34 / Formulaire / Popup sortie', 'sujet popup: ' + (body && body.subject));
+    assert(failures, body && body.from_name === 'Climeo34', 'from_name popup');
     commonChecks(failures, body || {}, {
       canal: 'Google Ads',
       page_formulaire: '/',
@@ -306,6 +310,20 @@ try {
     });
   });
 
+  await runCase('depannage hero subject is rappel', async (page, submissions, failures) => {
+    await page.goto(base + '/depannage-climatisation-montpellier/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#calc-open').click();
+    await page.locator('#hero-capture-form input[name="telephone"]').fill('0603257679');
+    await page.locator('#hero-capture-form input[name="ville"]').fill('Montpellier');
+    await page.locator('#hero-capture-form input[name="nom"]').fill('Test');
+    await page.locator('#hero-form-btn').click();
+    await page.locator('#hero-form-success').waitFor({ state: 'visible', timeout: 8000 });
+    const body = submissions[0] && submissions[0].body;
+    assert(failures, body && body.subject === 'Climeo34 / Formulaire / Rappel', 'sujet rappel: ' + (body && body.subject));
+    assert(failures, body && body.from_name === 'Climeo34', 'from_name rappel');
+    assert(failures, body && body.localite_estimee === 'Montpellier (Occitanie, FR)', 'localite rappel');
+  });
+
   await runCase('exit-popup direct visit', async (page, submissions, failures) => {
     await page.goto(base + '/depannage-climatisation-montpellier/', { waitUntil: 'domcontentloaded' });
     await submitExit(page);
@@ -325,6 +343,8 @@ try {
     await submitQuote(page);
     const body = submissions[0] && submissions[0].body;
     assert(failures, body && body.page === 'installation-climatisation-montpellier', 'champ page existant cassé');
+    assert(failures, body && body.subject === 'Climeo34 / Formulaire / Installation', 'sujet installation: ' + (body && body.subject));
+    assert(failures, body && body.from_name === 'Climeo34', 'from_name installation');
     commonChecks(failures, body || {}, {
       canal: 'newsletter',
       page_formulaire: '/installation-climatisation-montpellier/',
@@ -342,7 +362,8 @@ try {
     });
     await submitDiag(page);
     const body = submissions[0] && submissions[0].body;
-    assert(failures, body && String(body.subject || '').includes('Estimation'), 'sujet diagnostic');
+    assert(failures, body && body.subject === 'Climeo34 / Formulaire / Diagnostic', 'sujet diagnostic: ' + (body && body.subject));
+    assert(failures, body && body.from_name === 'Climeo34', 'from_name diagnostic');
     assert(failures, body && body.canal === 'bing.com', 'canal referrer bing: ' + (body && body.canal));
     assert(failures, body && body.page_formulaire === '/', 'page_formulaire diag');
     assert(failures, body && body.page_entree === '/?utm_source=bing&utm_medium=organic', 'page_entree diag');

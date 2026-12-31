@@ -111,11 +111,28 @@ const browser = await chromium.launch({
 const report = [];
 let failed = false;
 
-async function runCase(name, fn) {
+async function waitForSubmission(page, submissions, count = 1) {
+  const started = Date.now();
+  while (submissions.length < count && Date.now() - started < 4000) {
+    await page.waitForTimeout(50);
+  }
+}
+
+async function runCase(name, fn, options = {}) {
   const failures = [];
   const submissions = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
+  if (options.human) {
+    await page.addInitScript(() => {
+      try {
+        Object.defineProperty(Navigator.prototype, 'webdriver', { configurable: true, get: () => false });
+      } catch (e) {}
+      try {
+        Object.defineProperty(navigator, 'webdriver', { configurable: true, get: () => false });
+      } catch (e) {}
+    });
+  }
   await page.addInitScript(() => {
     window.__events = [];
     const wrap = () => {
@@ -140,6 +157,17 @@ async function runCase(name, fn) {
     }, true);
   });
   await arm(page, submissions);
+  if (options.slowGeo) {
+    await page.route(/get\.geojs\.io|ipapi\.co/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 4000));
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        body: JSON.stringify({ city: 'Montpellier', region: 'Occitanie', country_code: 'FR' }),
+      });
+    });
+  }
   try { await fn(page, submissions, failures); } catch (err) { failures.push('threw ' + err.message); }
   await context.close();
   const entry = { name, failures };
@@ -250,6 +278,69 @@ try {
     assert(failures, conv.some((ev) => ev[2] && ev[2].send_to === 'AW-18153085489/9P0vCNDQzcYdELG0iNBD'), 'conversion tel conservée');
     assert(failures, conv.some((ev) => ev[2] && ev[2].send_to === 'AW-18153085489/CAnFCL70vr4dELG0iNBD'), 'conversion WA conservée');
     assert(failures, submissions.length === 0, 'clic tel/WA a envoyé un e-mail Web3Forms');
+  });
+
+  await runCase('phone click sends one beacon without blocking', async (page, submissions, failures) => {
+    await page.goto(base + '/?utm_campaign=gbp', { waitUntil: 'domcontentloaded' });
+    const started = Date.now();
+    await page.locator('a[href^="tel:"]').first().evaluate((el) => el.click());
+    const clickMs = Date.now() - started;
+    await waitForSubmission(page, submissions, 1);
+    const body = submissions[0] && submissions[0].body;
+    assert(failures, clickMs < 400, 'clic tel bloqué: ' + clickMs + 'ms');
+    assert(failures, submissions.length === 1, 'notifications tel: ' + submissions.length);
+    assert(failures, body && body.subject === 'Climeo34 / Appel téléphonique', 'sujet appel: ' + (body && body.subject));
+    assert(failures, body && body.from_name === 'Climeo34', 'from_name appel');
+    assert(failures, body && body.type === 'Appel téléphonique', 'type appel');
+    assert(failures, body && body.canal === 'Google Business Profile (gbp)', 'canal appel');
+    assert(failures, body && body.page === '/', 'page appel');
+    assert(failures, body && body.page_entree === '/?utm_campaign=gbp', 'page_entree appel');
+    assert(failures, body && body.cta_label, 'cta_label appel');
+    assert(failures, body && body.cta_clique, 'cta_clique appel');
+    assert(failures, body && body.heure, 'heure appel');
+    assert(failures, body && body.localite_estimee === 'Montpellier (Occitanie, FR)', 'localite appel: ' + (body && body.localite_estimee));
+    assert(failures, body && !body.nom && !body.telephone, 'nom/téléphone ne doivent pas être inventés');
+    await page.locator('a[href^="tel:"]').nth(1).evaluate((el) => el.click());
+    await page.waitForTimeout(400);
+    assert(failures, submissions.length === 1, 'dédoublonnage tel cassé: ' + submissions.length);
+  }, { human: true });
+
+  await runCase('whatsapp click sends one beacon and keeps GA4 event', async (page, submissions, failures) => {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.locator('a[href*="wa.me"]').first().evaluate((el) => el.click());
+    await waitForSubmission(page, submissions, 1);
+    const body = submissions[0] && submissions[0].body;
+    assert(failures, submissions.length === 1, 'notifications WA: ' + submissions.length);
+    assert(failures, body && body.subject === 'Climeo34 / WhatsApp', 'sujet WA: ' + (body && body.subject));
+    assert(failures, body && body.type === 'WhatsApp', 'type WA');
+    assert(failures, body && body.from_name === 'Climeo34', 'from_name WA');
+    const events = await page.evaluate(() => window.__events || []);
+    assert(failures, events.some((ev) => ev[0] === 'event' && ev[1] === 'whatsapp_click'), 'whatsapp_click conservé');
+    await page.locator('a[href*="wa.me"]').nth(1).evaluate((el) => el.click());
+    await page.waitForTimeout(400);
+    assert(failures, submissions.length === 1, 'dédoublonnage WA cassé: ' + submissions.length);
+  }, { human: true });
+
+  await runCase('slow geo still notifies with inconnue and does not block click', async (page, submissions, failures) => {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    const started = Date.now();
+    await page.locator('a[href^="tel:"]').first().evaluate((el) => el.click());
+    const clickMs = Date.now() - started;
+    await waitForSubmission(page, submissions, 1);
+    const elapsed = Date.now() - started;
+    const body = submissions[0] && submissions[0].body;
+    assert(failures, clickMs < 400, 'clic tel bloqué pendant la géoloc: ' + clickMs + 'ms');
+    assert(failures, submissions.length === 1, 'notification timeout manquante');
+    assert(failures, body && body.localite_estimee === 'inconnue', 'localite timeout: ' + (body && body.localite_estimee));
+    assert(failures, elapsed < 2500, 'notification trop lente: ' + elapsed + 'ms');
+  }, { human: true, slowGeo: true });
+
+  await runCase('webdriver bots skip click notifications', async (page, submissions, failures) => {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.locator('a[href^="tel:"]').first().evaluate((el) => el.click());
+    await page.locator('a[href*="wa.me"]').first().evaluate((el) => el.click());
+    await page.waitForTimeout(500);
+    assert(failures, submissions.length === 0, 'bot webdriver a envoyé une notification');
   });
 } finally {
   await browser.close();
