@@ -40,6 +40,14 @@ function armRecorder(hits) {
     if (/web3forms\.com/.test(url)) {
       return route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' });
     }
+    if (/get\.geojs\.io|ipapi\.co/.test(url)) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        body: JSON.stringify({ city: 'Montpellier', region: 'Occitanie', country_code: 'FR' }),
+      });
+    }
     if (/script\.google\.com/.test(url)) {
       return route.fulfill({ status: 200, contentType: 'text/plain', body: 'ok' });
     }
