@@ -2447,8 +2447,8 @@ section>.centered{position:relative;z-index:2}
         <p class="hero-form-title">Vos coordonnées — on vous rappelle</p>
         <form class="hero-form" id="hero-capture-form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="618df005-2b3e-4ec4-a780-db2b01f6923a">
-          <input type="hidden" name="subject" value="🔔 Dépannage climatisation Climeo34">
-          <input type="hidden" name="from_name" value="Climeo34 Dépannage">
+          <input type="hidden" name="subject" value="Climeo34 / Formulaire / Rappel">
+          <input type="hidden" name="from_name" value="Climeo34">
           <input type="hidden" name="page" value="depannage-climatisation-montpellier">
           <input type="hidden" name="estimation" id="hero-estimation" value="Diagnostic : 110 € TTC">
           <input type="checkbox" name="botcheck" style="display:none">
@@ -2841,8 +2841,8 @@ Horaires : lundi–mercredi 8h30–17h, jeudi 8h30–16h, vendredi 8h30–15h. F
       <div class="mention-block" id="confidentialite">
         <h3>Politique de confidentialité & RGPD</h3>
         <p><strong>Données collectées :</strong> Ce site propose un formulaire permettant de collecter votre nom, numéro de téléphone et ville, ainsi que, si vous les indiquez, la panne, la marque ou un code erreur. Ces données sont transmises via Web3Forms (prestataire tiers) à Climeo34 dans le seul but de vous contacter pour établir un devis. Elles ne sont ni revendues, ni partagées à des fins commerciales. Durée de conservation : 6 mois. Conformément au RGPD, vous pouvez demander leur suppression à tout moment.</p><br>
-        <p><strong>Provenance et localité approximative :</strong> Lorsqu’un formulaire du site est envoyé, Climeo34 reçoit aussi la page du formulaire, la première page visitée pendant la session, le site référent et les paramètres de campagne (UTM, gclid, fbclid le cas échéant), ainsi qu’une localité approximative (ville et région) déduite de l’adresse IP via le service tiers GeoJS (geojs.io), avec ipapi.co en repli. Cette localité sert uniquement à savoir de quelle zone provient la demande et à organiser l’intervention. L’adresse IP n’est pas conservée par Climeo34. Base légale : intérêt légitime et mesures précontractuelles. Conservation : même durée que la demande. Ce traitement a lieu à l’envoi du formulaire, indépendamment du choix cookies. Détail : <a href="/confidentialite/">politique de confidentialité</a>.</p><br>
-        <p><strong>Cookies :</strong> Ce site utilise uniquement des cookies techniques strictement nécessaires à son fonctionnement. Aucun cookie publicitaire ou de tracking n'est déposé sans votre consentement. L’envoi d’un formulaire transmet les données de la demande, y compris la provenance et la localité approximative, même si vous refusez les cookies de mesure d’audience.</p><br>
+        <p><strong>Provenance et localité approximative :</strong> Lorsqu’un formulaire du site est envoyé, Climeo34 reçoit aussi la page du formulaire, la première page visitée pendant la session, le site référent et les paramètres de campagne (UTM, gclid, fbclid le cas échéant), ainsi qu’une localité approximative (ville et région) déduite de l’adresse IP via le service tiers GeoJS (geojs.io), avec ipapi.co en repli. Cette localité sert uniquement à savoir de quelle zone provient la demande et à organiser l’intervention. L’adresse IP n’est pas conservée par Climeo34. Un clic pour appeler ou écrire sur WhatsApp envoie aussi, en arrière-plan, la provenance de la visite et cette localité approximative, sans nom ni numéro. Base légale : intérêt légitime et mesures précontractuelles. Conservation : même durée que la demande. Ce traitement a lieu à l’envoi du formulaire ou lors de ce clic, indépendamment du choix cookies. Détail : <a href="/confidentialite/">politique de confidentialité</a>.</p><br>
+        <p><strong>Cookies :</strong> Ce site utilise uniquement des cookies techniques strictement nécessaires à son fonctionnement. Aucun cookie publicitaire ou de tracking n'est déposé sans votre consentement. L’envoi d’un formulaire, ou un clic pour appeler ou écrire sur WhatsApp, transmet la provenance et la localité approximative, même si vous refusez les cookies de mesure d’audience.</p><br>
         <p><strong>Vos droits :</strong> Conformément au RGPD (Règlement UE 2016/679) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition. Pour exercer ces droits : <a href="mailto:lolo.dalzotto@gmail.com" data-umami-event="click_email">lolo.dalzotto@gmail.com</a></p><br>
         <p><strong>Autorité de contrôle :</strong> <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a></p>
       </div>
@@ -3544,7 +3544,7 @@ document.addEventListener('keydown', e => {
     var data = new FormData(form);
     var payload = {
       access_key: '618df005-2b3e-4ec4-a780-db2b01f6923a',
-      subject: '🔔 Dépannage Climeo34 — rappel',
+      subject: 'Climeo34 / Formulaire / Popup sortie',
       from_name: 'Climeo34',
       nom: data.get('nom'),
       telephone: data.get('telephone'),
@@ -3788,8 +3788,8 @@ document.addEventListener('keydown', e => {
 
     var fd = new FormData();
     fd.append('access_key', WEB3_KEY);
-    fd.append('subject',    'Dépannage Climeo34 — ' + souhait + ' — ' + fullName);
-    fd.append('from_name',  'Climeo34 Estimation');
+    fd.append('subject',    'Climeo34 / Formulaire / Diagnostic');
+    fd.append('from_name',  'Climeo34');
     fd.append('name',       fullName);
     fd.append('email',      email);
     fd.append('message',    'ESTIMATION RAPIDE\n\nNom : ' + nom + '\nPrénom : ' + prenom + '\nVille : ' + ville + '\nTéléphone : ' + tel + '\nE-mail : ' + email + '\n\n' + details);
@@ -3854,7 +3854,7 @@ document.addEventListener('keydown', e => {
 </script>
 <script src="/home-v2.js?v=20261221c" defer></script>
 <script src="/service-v2.js?v=20261221a" defer></script>
-<script src="/lead-attribution.js?v=20261231a" defer></script>
+<script src="/lead-attribution.js?v=20261231b" defer></script>
 <script src="/analytics-tracking.js?v=20261228" defer></script>
 
 
