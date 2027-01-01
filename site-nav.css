@@ -298,3 +298,38 @@ footer .footer-services {
 .footerline {
   flex-wrap: wrap;
 }
+
+.footer-zones {
+  width: min(1140px, calc(100% - 40px));
+  margin: 0 auto 18px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.footer-zones-title {
+  margin: 0 0 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.footer-zones p {
+  margin: 0 0 6px;
+}
+
+.footer-zones span {
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.footer-zones a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.pages-v2.city-article .hero-price-diag {
+  margin-top: 0;
+}
