@@ -2414,7 +2414,7 @@ section>.centered{position:relative;z-index:2}
 .hero-content > .hero-form-wrap + .city-marquee{margin-top:14px}
 @media(max-width:700px){.hero-review-excerpts{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="/home-v2.css?v=20261227a">
+<link rel="stylesheet" href="/home-v2.css?v=20270101b">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c413569a-f857-48f2-8357-5c594c7e5817"></script>
 <link rel="stylesheet" href="/site-nav.css?v=20270101a">
 </head>
@@ -2492,7 +2492,7 @@ section>.centered{position:relative;z-index:2}
             <source srcset="Screenshot_20260417_072815_Chrome.webp" type="image/webp">
             <img src="Screenshot_20260417_072815_Chrome.jpg"
                  alt="Climatisation propre après entretien Climeo34 Hérault (34)"
-                 width="900" height="1120" loading="eager" fetchpriority="high" decoding="async">
+                 width="900" height="1120" loading="eager" fetchpriority="high" decoding="sync">
           </picture>
         </div>
         <div class="hero-ba-before" id="hero-ba-before">
@@ -2500,7 +2500,7 @@ section>.centered{position:relative;z-index:2}
             <source srcset="Screenshot_20260417_072904_Chrome.webp" type="image/webp">
             <img src="Screenshot_20260417_072904_Chrome.jpg"
                  alt="Climatisation encrassée avant nettoyage Climeo34 Montpellier"
-                 width="900" height="1120" loading="eager" decoding="async">
+                 width="900" height="1120" loading="eager" decoding="sync">
           </picture>
         </div>
         <div class="hero-ba-badge before">Avant</div>
@@ -2548,7 +2548,7 @@ section>.centered{position:relative;z-index:2}
         </div>
         </div>
       </div>
-      <div class="city-marquee" aria-label="Communes desservies par Climeo34">
+      <div class="city-marquee" id="zone" aria-label="Communes desservies par Climeo34">
         <div class="city-marquee-track">
           <ul class="city-marquee-list">
             <li><a href="/nettoyage-clim-montpellier/">Montpellier</a></li><li><a href="/nettoyage-clim-saint-gely-du-fesc/">Saint-Gély-du-Fesc</a></li><li><a href="/nettoyage-clim-mauguio/">Mauguio</a></li><li><a href="/nettoyage-clim-castries/">Castries</a></li><li><a href="/nettoyage-clim-saint-jean-de-vedas/">Saint-Jean-de-Védas</a></li><li><a href="/nettoyage-clim-palavas/">Palavas-les-Flots</a></li><li><a href="/nettoyage-clim-lattes/">Lattes</a></li><li><a href="/nettoyage-clim-perols/">Pérols</a></li><li><a href="/nettoyage-clim-carnon/">Carnon</a></li><li><a href="/nettoyage-clim-la-grande-motte/">La Grande-Motte</a></li><li>Vendargues</li><li><a href="/nettoyage-clim-castelnau-le-lez/">Castelnau-le-Lez</a></li><li><a href="/nettoyage-clim-montferrier-sur-lez/">Montferrier-sur-Lez</a></li><li><a href="/nettoyage-clim-villeneuve-les-maguelone/">Villeneuve-lès-Maguelone</a></li><li><a href="/nettoyage-clim-pic-saint-loup/">Combaillaux</a></li><li><a href="/nettoyage-clim-le-cres/">Le Crès</a></li><li><a href="/nettoyage-clim-juvignac/">Juvignac</a></li><li><a href="/nettoyage-clim-grabels/">Grabels</a></li><li>Baillargues</li><li>Saint-Aunès</li><li>Lunel</li>
@@ -3205,10 +3205,14 @@ document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in').forEac
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Une fois l'animation d'entrée terminée, on la retire pour laisser
   // le parallax (transform inline piloté par JS) prendre le relais.
-  img.addEventListener('animationend', function() {
+  img.addEventListener('animationend', function(event) {
+    if (event.target !== img) return;
     img.style.animation = 'none';
     img.style.opacity = '1';
-  }, { once: true });
+  });
+  window.addEventListener('pageshow', function() {
+    img.style.opacity = '1';
+  });
   var ticking = false;
   function updateParallax() {
     var rect = hero.getBoundingClientRect();
@@ -4077,7 +4081,7 @@ document.addEventListener('keydown', e => {
   });
 })();
 </script>
-<script src="/home-v2.js?v=20261221c" defer></script>
+<script src="/home-v2.js?v=20270101b" defer></script>
 <script src="/lead-attribution.js?v=20261231b" defer></script>
 <script src="/analytics-tracking.js?v=20261228" defer></script>
 

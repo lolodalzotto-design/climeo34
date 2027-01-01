@@ -2351,7 +2351,7 @@ section>.centered{position:relative;z-index:2}
 
 </style>
 <link rel="preload" as="image" href="/assets/clim-split-groupe-exterieur.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/home-v2.css?v=20261227a">
+<link rel="stylesheet" href="/home-v2.css?v=20270101b">
 <link rel="stylesheet" href="/service-v2.css?v=20261227a">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c413569a-f857-48f2-8357-5c594c7e5817"></script>
 <link rel="stylesheet" href="/site-nav.css?v=20270101a">
@@ -3021,10 +3021,14 @@ document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in').forEac
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Une fois l'animation d'entrée terminée, on la retire pour laisser
   // le parallax (transform inline piloté par JS) prendre le relais.
-  img.addEventListener('animationend', function() {
+  img.addEventListener('animationend', function(event) {
+    if (event.target !== img) return;
     img.style.animation = 'none';
     img.style.opacity = '1';
-  }, { once: true });
+  });
+  window.addEventListener('pageshow', function() {
+    img.style.opacity = '1';
+  });
   var ticking = false;
   function updateParallax() {
     var rect = hero.getBoundingClientRect();
@@ -3853,7 +3857,7 @@ document.addEventListener('keydown', e => {
   });
 })();
 </script>
-<script src="/home-v2.js?v=20261221c" defer></script>
+<script src="/home-v2.js?v=20270101b" defer></script>
 <script src="/service-v2.js?v=20261221a" defer></script>
 <script src="/lead-attribution.js?v=20261231b" defer></script>
 <script src="/analytics-tracking.js?v=20261228" defer></script>

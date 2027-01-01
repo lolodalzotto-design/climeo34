@@ -273,6 +273,14 @@ body.home-v2 .hero-image-wrap {
   width: 100%;
 }
 
+/* La photo hero (avant/après ou visuel service) doit être visible dès le premier affichage.
+   L'animation d'entrée part de opacity:0 et peut laisser le cadre vide jusqu'à un rechargement. */
+body.home-v2 .hero-image-wrap.hero-reveal {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
 body.home-v2 .hero-ba {
   position: relative;
   width: 100%;
