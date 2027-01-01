@@ -249,23 +249,6 @@ window.CLIMEO_PHONE_CONV = 'AW-18153085489/9P0vCNDQzcYdELG0iNBD';
     }, true);
   }
 
-  function initCookieBannerUX() {
-    var banner = document.getElementById('cookie-banner');
-    if (!banner) return;
-    if (!document.getElementById('climeo-cookie-mobile-style')) {
-      var style = document.createElement('style');
-      style.id = 'climeo-cookie-mobile-style';
-      style.textContent = '@media(max-width:768px){#cookie-banner{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;top:auto!important;transform:none!important;width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;padding:12px 12px 11px!important;margin:0!important;border-radius:16px!important;display:grid!important;grid-template-columns:1fr!important;gap:9px!important;align-items:center!important;overflow:visible!important;z-index:10000!important;box-sizing:border-box!important}#cookie-banner p{margin:0!important;font-size:12px!important;line-height:1.35!important;text-align:left!important}#cookie-banner .cookie-btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%!important;margin:0!important;flex-shrink:1!important}#cookie-banner .btn-cookie-ok,#cookie-banner .btn-cookie-no{width:100%!important;min-width:0!important;min-height:44px!important;height:44px!important;margin:0!important;padding:8px 10px!important;border-radius:11px!important;font-size:14px!important;font-weight:700!important;line-height:1!important;opacity:1!important;box-sizing:border-box!important}#cookie-banner .btn-cookie-no{color:#fff!important;border:1px solid rgba(255,255,255,.65)!important}html.climeo-cookie-open .climeo-contact-dock{opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important}}';
-      document.head.appendChild(style);
-    }
-    function syncCookieState() {
-      var visible = !banner.hidden && window.getComputedStyle(banner).display !== 'none';
-      document.documentElement.classList.toggle('climeo-cookie-open', visible);
-    }
-    syncCookieState();
-    if ('MutationObserver' in window) new MutationObserver(syncCookieState).observe(banner, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
-  }
-
   function initContactDock() {
     var dock = document.getElementById('mobile-cta-bar');
     if (!dock) {
@@ -280,7 +263,7 @@ window.CLIMEO_PHONE_CONV = 'AW-18153085489/9P0vCNDQzcYdELG0iNBD';
     if (!document.getElementById('climeo-contact-dock-style')) {
       var style = document.createElement('style');
       style.id = 'climeo-contact-dock-style';
-      style.textContent = '.climeo-contact-dock{display:none!important}@media(max-width:768px){.climeo-contact-dock{display:flex!important;position:fixed!important;left:auto!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;z-index:9990!important;flex-direction:column!important;align-items:flex-end!important;justify-content:flex-start!important;gap:11px!important;width:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transition:opacity .25s ease,transform .25s ease!important}.climeo-contact-dock.climeo-near-footer{opacity:0!important;transform:translateY(12px)!important;pointer-events:none!important}.climeo-contact-dock .mob-cta-call,.climeo-contact-dock .mob-cta-wa{display:flex!important;align-items:center!important;justify-content:center!important;width:54px!important;height:54px!important;min-width:54px!important;padding:0!important;border:0!important;border-radius:50%!important;color:#fff!important;text-decoration:none!important;transition:transform .15s ease!important}.climeo-contact-dock .mob-cta-call{background:#001e5a!important;box-shadow:0 4px 14px rgba(0,30,90,.35),0 0 16px 2px rgba(61,174,233,.45)!important}.climeo-contact-dock .mob-cta-wa{background:#25d366!important;box-shadow:0 4px 14px rgba(0,0,0,.2),0 0 16px 2px rgba(37,211,102,.45)!important}.climeo-contact-dock .mob-cta-call:active,.climeo-contact-dock .mob-cta-wa:active{transform:scale(.91)!important}.climeo-contact-dock svg{width:24px!important;height:24px!important}}@media(prefers-reduced-motion:reduce){.climeo-contact-dock,.climeo-contact-dock a{transition:none!important;animation:none!important}}';
+      style.textContent = '.climeo-contact-dock{display:none!important}@media(max-width:768px){.climeo-contact-dock{display:flex!important;position:fixed!important;left:auto!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;z-index:9990!important;flex-direction:column!important;align-items:flex-end!important;justify-content:flex-start!important;gap:11px!important;width:auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transition:opacity .25s ease,transform .25s ease,bottom .25s ease!important}html.consent-open .climeo-contact-dock{bottom:calc(12px + var(--consent-h,180px))!important}.climeo-contact-dock.climeo-near-footer{opacity:0!important;transform:translateY(12px)!important;pointer-events:none!important}.climeo-contact-dock .mob-cta-call,.climeo-contact-dock .mob-cta-wa{display:flex!important;align-items:center!important;justify-content:center!important;width:54px!important;height:54px!important;min-width:54px!important;padding:0!important;border:0!important;border-radius:50%!important;color:#fff!important;text-decoration:none!important;transition:transform .15s ease!important}.climeo-contact-dock .mob-cta-call{background:#001e5a!important;box-shadow:0 4px 14px rgba(0,30,90,.35),0 0 16px 2px rgba(61,174,233,.45)!important}.climeo-contact-dock .mob-cta-wa{background:#25d366!important;box-shadow:0 4px 14px rgba(0,0,0,.2),0 0 16px 2px rgba(37,211,102,.45)!important}.climeo-contact-dock .mob-cta-call:active,.climeo-contact-dock .mob-cta-wa:active{transform:scale(.91)!important}.climeo-contact-dock svg{width:24px!important;height:24px!important}}@media(prefers-reduced-motion:reduce){.climeo-contact-dock,.climeo-contact-dock a{transition:none!important;animation:none!important}}';
       document.head.appendChild(style);
     }
     var footer = document.querySelector('footer');
@@ -290,7 +273,6 @@ window.CLIMEO_PHONE_CONV = 'AW-18153085489/9P0vCNDQzcYdELG0iNBD';
   }
 
   function init() {
-    initCookieBannerUX();
     initContactDock();
     initScrollTracking();
     initSectionTracking();
